@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>May abroad before Amman</title>
+<meta name="claude:search" content="A retro surf-label styled ocean-blue planner for a month of remote work in a coliving before a trip to Amman. Surf houses and city coliving hubs with private rooms, gym and social-program flags across Portugal, the Canary Islands, mainland Spain, France, Italy, Greece, Malta, Cyprus, Turkey, Morocco and Egypt are grouped by town and ranked by reviews and price, with ratings, prices, May and June availability notes and listing links. Also includes date windows, a work-hours chart and a city cost table. Similar to a coliving directory or travel shortlist.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,900,100&family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sunny, retro surf-label energy; calm and scannable in the content
+   IDEA: a craft-beer can label — script wordmark, three-band stripe, ocean blue field
+   PICTURE: the Zilker-style stripe under a script headline; white house cards on ocean blue
+   COLOUR+TYPE: night #06142a header, ocean #1b4f8f, deep #0f3566, mint/aqua/teal stripe, cream, ink; Cooper Black (Fraunces Soft fallback) headlines, Archivo expanded for names/numbers
+   LAYOUT: wordmark + stripe → tabs → town headers in script → one wide card per house (name | chip cluster | big numbers + button) */
+:root{color-scheme:light;--ocean:#1b4f8f;--deep:#0f3566;--abyss:#0b1f3a;--mint:#8cd4b7;--aqua:#6ccdc4;--teal:#60aac1;--cream:#f6f1e3;--ink:#0b1f3a;--mute:#5d6f84;--line:#dfe6ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ocean);color:var(--cream);font:16px/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cooper Black","Cooper Std","Fraunces",Georgia,serif;font-weight:900;font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.01em;line-height:1.05;margin:0;color:var(--cream)}
+h3{margin:0}
+a{color:var(--mint)}.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.mut{color:#c9d6e6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+.hero{background:#06142a;padding-bottom:clamp(28px,4vw,44px);position:relative;overflow:hidden}
+.hero h1{font-size:clamp(54px,10vw,148px);line-height:.98;max-width:calc(100% - 150px);padding-top:8px}
+.stripe{display:grid;gap:10px;margin:36px 0 0}
+.stripe .sr{display:grid;grid-template-columns:28px 28px 28px minmax(0,1fr);gap:10px;height:26px}
+.stripe .sr i{display:block;border-radius:2px}
+/* long bar runs right, then curves up to the top edge of the header */
+.stripe .sr i:last-child{position:relative;background:none!important}
+.stripe .sr i:last-child::after{content:"";position:absolute;left:0;bottom:0;top:-3000px;border:0 solid;border-width:0 26px 26px 0;border-bottom-left-radius:2px}
+.stripe .s1 i:last-child::after{right:72px;border-color:var(--mint);border-bottom-right-radius:48px}
+.stripe .s2 i:last-child::after{right:36px;border-color:var(--aqua);border-bottom-right-radius:84px}
+.stripe .s3 i:last-child::after{right:0;border-color:var(--teal);border-bottom-right-radius:120px}
+@media(max-width:640px){.hero h1{max-width:calc(100% - 92px)}.stripe{gap:6px}.stripe .sr{height:16px;grid-template-columns:16px 16px 16px minmax(0,1fr);gap:6px}
+ .stripe .sr i:last-child::after{border-width:0 16px 16px 0}
+ .stripe .s1 i:last-child::after{right:44px;border-bottom-right-radius:30px}.stripe .s2 i:last-child::after{right:22px;border-bottom-right-radius:52px}.stripe .s3 i:last-child::after{border-bottom-right-radius:74px}}
+.stripe .s1 i{background:var(--mint)}.stripe .s2 i{background:var(--aqua)}.stripe .s3 i{background:var(--teal)}
+.pass{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.pass div{padding:14px 18px;background:#0f2442;border-radius:14px}
+.pass span{display:block;font-size:13px;color:#b9c9dd}
+.pass b{display:block;font:800 21px/1.2 "Archivo",sans-serif;font-stretch:115%;color:var(--cream);margin:2px 0}
+.pass div:last-child{background:var(--mint)}.pass div:last-child span,.pass div:last-child b{color:var(--ink)}
+
+/* tabs — underline navigation, never pills */
+.tabbar{position:sticky;top:0;z-index:5;background:#0a1c36;border-bottom:1px solid rgba(255,255,255,.12)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 max(5vw,16px);max-width:1320px;margin:0 auto}
+.tabs a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:16px 14px 13px;color:#b9c9dd;min-height:48px;display:flex;align-items:center;gap:6px;white-space:nowrap;border-bottom:3px solid transparent}
+.tabs a span{font-size:12px;font-weight:600;color:#8fa6c0}
+.tabs a:hover{color:var(--cream)}
+.tabs a[aria-current=page]{color:var(--cream);border-bottom-color:var(--mint)}.tabs a[aria-current=page] span{color:var(--mint)}
+.tabs a:focus-visible{outline:3px solid var(--mint);outline-offset:-3px}
+
+/* plan */
+.sec h2{font-size:clamp(34px,4vw,52px);margin-bottom:10px}
+.sec .lede{max-width:64ch;margin:0;color:#d6e1ee}
+.alt{background:var(--deep)}
+.plan .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.pk{background:#fff;color:var(--ink);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.pk .no{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:10px}
+.pk .no i{font-style:normal;font:800 30px/1 "Archivo",sans-serif;font-stretch:125%;color:var(--ocean)}
+.pk b{font:800 20px/1.2 "Archivo",sans-serif;font-stretch:115%}.pk p{margin:0;font-size:15px;color:#2f4359}
+.pk a{font-weight:700;margin-top:auto;text-decoration:none;color:var(--ocean)}
+.pk.dark{background:var(--mint)}
+.win,.pairs{display:grid;gap:14px;margin-top:18px}.win{grid-template-columns:repeat(2,minmax(0,1fr))}.pairs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wn,.pair{border-radius:20px;padding:20px 22px;background:#fff;color:var(--ink)}
+.wn b{font:800 20px "Archivo",sans-serif;font-stretch:115%}
+.wn.rec{background:var(--mint)}.wn ul{margin:10px 0 0;padding-left:18px}.wn li{margin-bottom:6px}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:8px 10px;align-items:center}
+.pair .pp span{display:block;font-size:12px;color:var(--mute)}.pair .pp b{font:800 17px/1.2 "Archivo",sans-serif;font-stretch:112%}
+.pair .arrow{color:var(--teal);font-size:24px}.pair p{grid-column:1/-1;margin:6px 0 0;font-size:14px;color:#2f4359}.pair a{grid-column:1/-1;font-weight:700;text-decoration:none;color:var(--ocean);font-size:14px}
+.ctl,.flt{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.ctl button{font:700 14px "Archivo",sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--cream);background:transparent;color:var(--cream);cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.ctl button:focus-visible,.flt button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.row{display:grid;grid-template-columns:190px minmax(0,1fr) 120px;gap:14px;align-items:center;padding:6px 0}
+.row .n{font-weight:700}.row .t{font-size:14px;text-align:right;white-space:nowrap;color:#c9d6e6}
+.trk{position:relative;height:22px;background:rgba(255,255,255,.12);border-radius:6px;overflow:hidden}
+.trk i{position:absolute;top:0;bottom:0;background:var(--aqua)}.trk i.late{background:#f2a65a}
+.trk em{position:absolute;top:0;bottom:0;width:1px;background:var(--ocean)}
+.axis{display:grid;grid-template-columns:190px minmax(0,1fr) 120px;gap:14px;font-size:13px;color:#c9d6e6}
+.axis div{display:flex;justify-content:space-between}
+.excl{margin-top:10px;padding-left:18px}.excl li{margin-bottom:8px;max-width:72ch}
+
+/* region: jump list (links) */
+.rhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 0;font-size:14px}
+.rhead b{color:#9fb3c9;font-weight:700;margin-right:10px;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.jump{display:contents}
+.jump a{color:var(--cream);text-decoration:none;font-weight:600;white-space:nowrap}
+.jump a:hover{text-decoration:underline;text-underline-offset:3px}
+.jump a:not([hidden])~a:not([hidden])::before{content:"·";color:#6f88a6;margin:0 10px;display:inline-block}
+.jump a[hidden]{display:none}
+
+/* filter panel — form controls, clearly not tags */
+.fbox{margin-top:18px;background:#fff;color:var(--ink);border-radius:18px;padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 28px;align-items:center;box-shadow:0 10px 30px rgba(6,20,42,.25)}
+.fbox .fl{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:block;margin-bottom:6px}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.seg button{font:700 14px "Archivo",sans-serif;min-height:40px;padding:0 14px;border:0;border-right:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px}
+.checks button{font:600 14px "Archivo",sans-serif;min-height:36px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.checks button::before{content:"";width:18px;height:18px;border:2px solid var(--ink);border-radius:4px;flex:none;background:#fff}
+.checks button[aria-pressed=true]::before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E") center/14px no-repeat}
+.seg button:focus-visible,.checks button:focus-visible,.fclear:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.fres{text-align:right}
+.cnt{margin:0;font:800 22px/1.1 "Archivo",sans-serif;font-stretch:110%;color:var(--ink)}
+.cnt small{display:block;font:500 13px "Archivo",sans-serif;color:var(--mute)}
+.fclear{margin-top:6px;font:600 13px "Archivo",sans-serif;background:none;border:0;color:var(--ocean);text-decoration:underline;cursor:pointer;padding:4px 0}
+.rgl{display:block;margin-top:64px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+
+/* town header — facts as text, not chips */
+.town{scroll-margin-top:70px}
+.thead{margin:60px 0 18px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18)}
+.thead .kind{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+.thead h2{font-size:clamp(40px,5.4vw,68px);margin-top:4px}
+.thead .sub{display:block;margin-top:6px;color:#d6e1ee;font-size:16px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0;padding:0;list-style:none;font-size:15px;color:var(--cream)}
+.facts li{display:flex;gap:6px;align-items:baseline}.facts li span{color:#9fb3c9;font-size:13px}
+.facts li.w{color:#f6c08a}
+.thead p{margin:12px 0 0;max-width:70ch;color:#d6e1ee}
+
+/* house card: labeled rows; only activities are chips */
+.cards{display:flex;flex-direction:column;gap:14px}
+.cd{background:#fff;color:var(--ink);border-radius:22px;padding:26px 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) auto;gap:20px 36px;align-items:start}
+.cd.top{box-shadow:0 0 0 4px var(--mint)}
+.cd .rkl{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.cd.top .rkl{color:#fff;background:#2f8f6f;border-radius:6px;padding:2px 8px}
+.cd h3{font:800 clamp(24px,2.3vw,32px)/1.05 "Archivo",sans-serif;font-stretch:112%;letter-spacing:-.01em;margin:8px 0 8px;color:var(--ink)}
+.cd .loc{font-size:16px;color:#3a4f66}
+.mid>p{margin:0 0 14px;font-size:17px;line-height:1.45;color:#1d3047;max-width:54ch}
+.rows{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 14px;margin:0;font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+.rows dt{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.rows dd{margin:0;color:#1d3047}
+.rows .na{color:#97a6b6}
+.gymok{font-weight:700;color:#1f6a52;margin-left:6px;white-space:nowrap}
+.cl{display:flex;flex-wrap:wrap;gap:6px}
+.ch{font-size:13px;font-weight:600;padding:3px 11px;border-radius:999px;background:#d8e8f6;color:#123a63}
+.av{display:inline-flex;align-items:center;gap:5px;font-weight:700;margin-right:16px;white-space:nowrap}
+.av.y{color:#1f6a52}.av.q{color:#9a5b12}.av.n{color:#97a6b6;text-decoration:line-through}
+.warn{grid-column:1/-1;margin-top:4px;font-size:14px;background:#fff4e3;color:#7a4a12;border-left:3px solid #d08a35;border-radius:6px;padding:8px 12px}
+.side{display:grid;grid-template-columns:auto auto;gap:4px 36px;align-items:end;justify-items:start}
+.big span{display:block;font-size:13px;color:var(--mute)}
+.big b{display:block;font:800 clamp(40px,4.4vw,58px)/1 "Archivo",sans-serif;font-stretch:118%;color:var(--ink);white-space:nowrap}
+.big.pr b{font-size:clamp(28px,3vw,42px)}
+.big .st{font-size:13px;color:#e8a317;letter-spacing:1px;margin-top:4px}
+.go{grid-column:1/-1;justify-self:end;margin-top:18px}
+.go a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;background:var(--abyss);color:var(--cream);text-decoration:none;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;border-radius:12px}
+.go a:hover{background:var(--deep)}.go a:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+
+/* table + footer */
+table{width:100%;border-collapse:collapse;margin-top:16px;background:#fff;color:var(--ink);border-radius:18px;overflow:hidden}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:700;color:var(--mute);background:#eef4f9}
+footer{background:var(--abyss)}footer small{color:#9fb3c9}
+
+@media(max-width:1060px){.fbox{grid-template-columns:1fr}.fres{text-align:left}.cd{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.side{grid-column:1/-1;grid-template-columns:auto auto 1fr}.go{grid-column:auto;justify-self:end;align-self:end;margin:0}}
+@media(max-width:860px){.plan .grid3,.win,.pairs{grid-template-columns:1fr}.pass{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.rows{grid-template-columns:1fr;gap:2px 0}.rows dd{margin-bottom:8px}.seg{display:flex;flex-wrap:wrap}.seg button{flex:1 1 auto}.cd{grid-template-columns:1fr;padding:22px}.side{grid-template-columns:auto auto}.go{grid-column:1/-1;justify-self:stretch}.go a{width:100%}
+ .row,.axis{grid-template-columns:110px minmax(0,1fr)}.row .t,.axis>span:last-child{display:none}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 14px!important;padding-inline-start:8.5em!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);white-space:normal}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero"><div class="wrap">
+  <h1>Surf to City Coliving</h1>
+  <div class="stripe" aria-hidden="true"><div class="sr s1"><i></i><i></i><i></i><i></i></div><div class="sr s2"><i></i><i></i><i></i><i></i></div><div class="sr s3"><i></i><i></i><i></i><i></i></div></div>
+  <div class="pass">
+    <div><span>Stay window</span><b>May 1 – 28</b><span>fly to Amman May 28/29</span></div>
+    <div><span>Blocked</span><b>May 30 – Jun 6</b><span>wedding + Jordan</span></div>
+    <div><span>Private room</span><b>€750–1,500</b><span>most houses, bills in</span></div>
+    <div><span>Coverage</span><b id="cov">–</b><span id="cov2"></span></div>
+  </div>
+</div></header>
+<div class="tabbar"><nav class="tabs" aria-label="Regions" id="tabs"></nav></div>
+
+<main id="main"></main>
+
+<footer class="band alt"><div class="wrap"><small>Sources: coliving.com, Outsite, Flatio, Hostelworld, Booking.com, Google ratings quoted on coliving-love, colivingcompass, findyourcoliving, coliving.community, mapmelon and cocohub, operators' own sites; US State Department advisories. Ratings on 10-point scales (Booking, Hostelworld) are halved to a 5-point scale. "From" prices are for the cheapest private room the listing showed, usually for another month; USD prices are converted at about €0.87 for sorting only. Researched Dec 10, 2026. Listing photos can't be copied into this page, so each card links to the listing's own gallery.</small></div></footer>
+
+
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const fmt=h=>{h=((h%24)+24)%24;return (h%12||12)+(h<12?'am':'pm')};
+
+/* ---------- DATA ----------
+ r = rating out of 5 (10-pt scales halved), n = review count, p = ≈€ per month for a private room (sorting),
+ pr = price as listed, m/j = May / June availability: y yes, q check, n not running as coliving
+ t = tags: surf, yoga, pool, well(ness), sauna, kite, dive */
+const R=[
+{id:'portugal',name:'Portugal',towns:[
+ {t:'Ericeira',sub:'40 min north of Lisbon · World Surfing Reserve',o:6,tz:'Workday 3–11pm',sea:'Atlantic, ~16–17°C water',air:'~20–22°C',note:'The deepest surf-coliving scene in Europe. Most houses sit in the Ribeira d’Ilhas valley or Carvoeira, 5–10 min from town; you’ll want a bike or scooter.',H:[
+  {n:'Coliving Ericeira by Barefoot Portugal',loc:'Santo Isidoro',r:4.9,c:119,p:1200,pr:'€950–1,500',t:['surf','yoga','pool'],m:'y',j:'y',d:'Five en-suite rooms, pool and yoga room in a garden above the Ribeira valley; weekly sheets and cleaning.',rv:'Guests single out the hosts, the pool coworking setup and the surf-and-nature mix; several stayed a month or more.',url:'https://colivingericeira.com/'},
+  {n:'Nana House Ericeira',loc:'Santo Isidoro',r:4.9,c:28,p:830,pr:'from ~$956',t:['surf','yoga'],m:'y',j:'y',d:'Quiet, design-led house with vinyasa yoga classes and surf guiding to the best spots of the day.',rv:'Reviewers describe it as cozy and restful, praise the surf guiding and say they made close friends in a month.',url:'https://coliving.com/company/nana-house-ericeira'},
+  {n:'Wild Souls Coliving',loc:'São Lourenço beach',r:5.0,c:30,p:1500,pr:'€990–2,550',t:['surf','yoga','well'],m:'y',j:'y',d:'Sunlit house walking distance to São Lourenço beach: ocean-view coworking, gym, hot tub and fire pit.',rv:'Rated 5.0; residents call it one of the best colivings they’ve done, citing surf, skate and yoga outings.',ct:'Listed rooms for autumn ran €2,500+; ask for May rates.',url:'https://coliving.com/spaces/yos7seru'},
+  {n:'Revolta (Coliving Awards 2025 winner)',loc:'Carvoeira',r:5.0,c:16,p:950,pr:'$872–1,210',t:['surf','well'],m:'y',j:'y',d:'Eight-suite "regenerative living lab" for seasoned founders, ocean views across the valley, gym.',rv:'Few reviews so far, all 5-star; minimum age 25 keeps it a working crowd.',url:'https://coliving.com/spaces/rhehjmyu'},
+  {n:'Três Bandeiras Co-Living',loc:'Near São Julião beach',r:4.6,c:24,p:980,pr:'from $1,129',t:['surf','yoga','sauna'],m:'y',j:'y',d:'10-hectare property with sauna, gym and yoga; 10-min walk to São Julião and Foz do Lizandro.',rv:'Residents love the nature and the cliffs; a couple note you need transport for town.',url:'https://coliving.com/company/tres-bandeiras-co-living'},
+  {n:'Ribeira d’Ilhas surf house',loc:'Santo Isidoro',r:4.7,c:100,p:1000,pr:'$1,089–1,540',t:['surf','pool','yoga'],m:'y',j:'y',d:'Big eco house next to the famous Ribeira d’Ilhas break; en-suite rooms, pool, occasional yoga and retreats.',rv:'Strong scores overall; some recent reviews say the social vibe can be quiet.',url:'https://coliving.com/en/spaces/l5i21jqk'},
+  {n:'Outsite Ericeira – Praia do Sul',loc:'Above Praia do Sul',r:4.8,c:null,p:1170,pr:'€1,170–1,300',t:['surf','pool'],m:'y',j:'y',d:'Four villas with sea views and infinity pools; every room en-suite with desk and AC.',rv:'Highest-rated Outsite house in Ericeira; guests praise the villas and views.',ct:'Some rooms members-only; some rates non-refundable.',url:'https://www.outsite.co/locations/ericeira-praia-do-sul'},
+  {n:'Outsite Ericeira – Centro',loc:'Town center',r:4.6,c:199,p:979,pr:'€979–1,232',t:['surf','yoga'],m:'y',j:'y',d:'Modern surf lodge in town with floor-to-ceiling windows; walk to beaches, cafés and nightlife.',rv:'Recent guests call it a beautiful base to live and work from.',ct:'Members only.',url:'https://www.outsite.co/locations/ericeira'},
+  {n:'Surf Vida',loc:'Ericeira',r:4.7,c:32,p:1100,pr:'~€1,100',t:['surf','yoga','well'],m:'y',j:'y',d:'Boutique house with coworking, yoga, a small gym, bikes, boards and a hot tub.',rv:'Repeat guests praise the wifi, the host’s local knowledge and the quiet for working.',url:'https://cocohub.io/europe/portugal/ericeira/surf-vida'},
+  {n:'Nomadico Ericeira',loc:'Foz do Lizandro',r:5.0,c:22,p:870,pr:'from ~$997',t:['surf'],m:'y',j:'n',d:'Oceanfront house near Foz do Lizandro beach with several community events a week.',ct:'Coliving season ends May 31.',rv:'All 22 reviews are 5-star.',url:'https://coliving.com/spaces/j6kil2tf'},
+  {n:'Outsite Ericeira – Boavista',loc:'Ericeira',r:4.7,c:null,p:1135,pr:'€1,135–1,419',t:['surf'],m:'y',j:'y',d:'Bigger 26-room house; private doubles with en-suite or external bathroom.',ct:'Mixed reviews on the work setup; also sells dorm beds.',url:'https://www.outsite.co/locations/ericeira-boavista'}
+ ]},
+ {t:'Peniche · Baleal · Ferrel',sub:'1h north of Lisbon · Portugal’s wave capital',o:6,tz:'Workday 3–11pm',sea:'Atlantic',air:'~20°C',note:'Smaller and more surf-first than Ericeira. Baleal and Ferrel have beginner-friendly beaches; Supertubos is for experts.',H:[
+  {n:'Onda Co-Living',loc:'Baleal, 100 m to beach',r:5.0,c:30,p:885,pr:'from $1,017',t:['surf'],m:'y',j:'y',d:'Wraparound ocean-view terrace with sunsets, steps from Baleal beach and the surf.',rv:'Perfect 5.0 across 30 reviews; guests come back year after year.',url:'https://coliving.com/company/onda-co-living'},
+  {n:'The Mar surf house',loc:'Casais do Baleal',r:4.8,c:31,p:910,pr:'from $1,046',t:['surf','pool','well'],m:'y',j:'y',d:'Ocean-view private rooms with desks and AC, pool, BBQ, fitness gear and free surf and skate equipment.',rv:'Residents mention community dinners and mixers; most reviews are 5-star.',ct:'Sister listings show suites at €1,600–1,900; the $1,046 rate is a discount.',url:'https://coliving.com/spaces/cwwvb7c4'},
+  {n:'PipeDream',loc:'Ferrel',r:5.0,c:32,p:1100,pr:'€1,100–1,770',t:['surf','pool'],m:'y',j:'y',d:'Surf coliving with a pool and a music studio; owners curate a calm, non-frenzied crowd.',rv:'Reviewers praise the owners and say many guests return every year.',url:'https://coliving-love.pages.dev/colivings/pipedream/'},
+  {n:'Baleal Collective',loc:'Baleal',r:null,c:null,p:1095,pr:'from €1,095',t:['surf'],m:'y',j:'y',d:'Beach-road house with en-suite queen rooms.',ct:'No review score found; also sells dorm beds.',url:'https://www.casita.com/student-accommodation/267940-baleal-collective-ferrel-portugal'}
+ ]},
+ {t:'Cascais · Guincho',sub:'Lisbon coast · 40 min by train to the city',o:6,tz:'Workday 3–11pm',sea:'Atlantic',air:'~21°C',note:'Lisbon’s own coast: town life plus Guincho’s wind and surf. Pricier than Ericeira.',H:[
+  {n:'Costa Pinto coliving',loc:'Cascais',r:4.9,c:100,p:1280,pr:'from $1,471',t:['well'],m:'y',j:'y',d:'Large house with community dinners, game nights and meeting rooms.',rv:'4.9 across 100+ reviews.',url:'https://coliving.com/spaces/bg6z5ijs'},
+  {n:'Luna House',loc:'Cascais',r:null,c:null,p:900,pr:'from €900',t:['well','yoga'],m:'y',j:'y',d:'Wellness-led house, work-focused community.',ct:'No review score found.',url:'https://coliving-love.pages.dev/colivings/luna-house/'},
+  {n:'Outsite Cascais – Guincho',loc:'Guincho',r:4.5,c:null,p:1320,pr:'from $44/night',t:['surf','kite'],m:'y',j:'y',d:'Five rooms and a studio near Guincho beach.',url:'https://www.outsite.co/locations/cascais-guincho'},
+  {n:'Karma Surf Retreat',loc:'Guincho Bay',r:null,c:null,p:2400,pr:'from €2,400',t:['surf','yoga','well'],m:'y',j:'y',d:'Full surf-and-wellness retreat package.',ct:'Retreat pricing; most expensive here.',url:'https://coliving-love.pages.dev/colivings/karma-surf-retreat/'}
+ ]},
+ {t:'Lagos',sub:'Western Algarve · warmest mainland surf town',o:6,tz:'Workday 3–11pm',sea:'Atlantic/south coast, calmer',air:'~23–25°C',note:'Warmer than the west coast, with a real town, nightlife and both calm south beaches and west-coast surf 30 min away.',H:[
+  {n:'Noma Village',loc:'Lagos',r:4.8,c:18,p:1480,pr:'~€1,480',t:['yoga','pool','surf','well'],m:'q',j:'q',d:'Colorful oasis with en-suite private rooms, pool, coworking and morning yoga and Pilates; they screen guests for vibe.',rv:'Guests call it a home rather than a coliving; 4.8 on Google too.',ct:'Runs as coliving in the shoulder seasons; confirm May.',url:'https://nomavillage.com/'},
+  {n:'Albardeira surf-camp coliving',loc:'Albardeira, Lagos',r:4.7,c:100,p:900,pr:'from $1,008',t:['surf','yoga','pool'],m:'q',j:'n',d:'Long-running surf camp (since 2006) with pool, garden and daily yoga; private rooms and bungalows.',ct:'Coliving mode is winter only; in summer it’s a full surf camp.',url:'https://coliving.com/spaces/nya2f3eo'}
+ ]},
+ {t:'Sagres · Aljezur',sub:'Wild west Algarve · Costa Vicentina',o:6,tz:'Workday 3–11pm',sea:'Atlantic, consistent surf',air:'~21–23°C',note:'Remote, beautiful and windy, with surf every day. Fewer restaurants and less nightlife.',H:[
+  {n:'Outsite Sagres',loc:'Sagres',r:4.5,c:null,p:787,pr:'€787–943',t:['surf'],m:'y',j:'y',d:'Double rooms from €787 a month or en-suite from €943 at list rates; big, bright coworking room.',rv:'Guests praise the room sizes and fast wifi; many want to return.',ct:'Members only; some bookings non-refundable.',url:'https://www.outsite.co/locations/sagres'},
+  {n:'Arrifamar',loc:'Arrifana, Aljezur',r:4.6,c:100,p:900,pr:'from $408 (shared)',t:['surf'],m:'y',j:'y',d:'16-room house with sea-view private rooms, game nights and 300 Mbps.',ct:'$408 is a shared bed; private rooms cost more.',url:'https://coliving.com/spaces/oukrkinz'},
+  {n:'Aldeia Caiçara Surf House',loc:'Sagres',r:4.8,c:255,p:null,pr:'check rates',t:['surf'],m:'y',j:'y',d:'Boutique surf guesthouse with private doubles and a chill, social crowd.',url:'https://www.airbnb.co.uk/rooms/26815486'}
+ ]},
+ {t:'Madeira',sub:'Atlantic island · Ponta do Sol & Funchal',o:6,tz:'Workday 3–11pm',sea:'Atlantic, rocky coast',air:'~21°C',note:'Not a surf town, but strong wellness and outdoors: levada hikes, ocean swims and Europe’s first digital nomad village at Ponta do Sol.',H:[
+  {n:'Cabeço Alto coliving',loc:'Santo da Serra',r:4.8,c:100,p:950,pr:'from $1,090',t:['well'],m:'y',j:'y',d:'Countryside house with private rooms and call room.',url:'https://coliving.com/spaces/qsj4tmqi'},
+  {n:'Homeoffice Madeira',loc:'Madeira',r:null,c:null,p:1100,pr:'€1,100–1,400',t:['well'],m:'y',j:'y',d:'Villa with monitors and ergonomic chairs in every room, 200 Mbps and shared cars for island trips.',url:'https://coliving-love.pages.dev/colivings/homeoffice-madeira/'},
+  {n:'São Pedro (Madeira Remote)',loc:'Funchal',r:4.8,c:42,p:1250,pr:'from $1,438',t:['well'],m:'y',j:'y',d:'City villa; each room has a desk and monitor plus a nearby coworking membership.',url:'https://coliving.com/spaces/6dhkorvw'},
+  {n:'Outsite Madeira – Ponta do Sol',loc:'Ponta do Sol',r:4.8,c:null,p:1970,pr:'€1,969–2,068',t:['well'],m:'y',j:'y',d:'15 ocean-view king rooms with balconies in the nomad village.',ct:'Priciest option on the island.',url:'https://www.outsite.co/locations/madeira-ponta-do-sol'},
+  {n:'Ponta Norte',loc:'Porto Santo island',r:4.5,c:50,p:700,pr:'from $408',t:['well'],m:'y',j:'y',d:'Wellness sessions on Madeira’s beach island.',ct:'From-price is likely shared.',url:'https://coliving.com/spaces/lmhe3sjx'}
+ ]},
+ {t:'Azores',sub:'São Miguel island',o:5,tz:'Workday 2–10pm',sea:'Atlantic',air:'~18–20°C',warn:'Cooler than you want for May.',note:'Green, volcanic and surfable at Santa Bárbara, but May is spring-cool. Best workday hours of any option.',H:[
+  {n:'Outsite Azores – Ribeira Grande',loc:'Ribeira Grande',r:5.0,c:null,p:1470,pr:'from $49/night',t:['surf'],m:'y',j:'y',d:'Eight-room house near the north-coast surf beaches.',url:'https://www.outsite.co/locations/azores-ribeira-grande'},
+  {n:'Novovento',loc:'Ginetes',r:null,c:null,p:600,pr:'from €600',t:['well'],m:'y',j:'y',d:'Nature and wellness coliving on the west of the island.',url:'https://coliving-love.pages.dev/colivings/novovento/'}
+ ]}
+]},
+{id:'canaries',name:'Canary Islands',towns:[
+ {t:'Corralejo · El Cotillo',sub:'North Fuerteventura',o:6,tz:'Workday 3–11pm',sea:'Europe’s most consistent surf + kite',air:'~23–24°C',note:'Warmest reliable option with Lisbon hours. Small town, many surf houses with pools.',H:[
+  {n:'Coco Surfhouse',loc:'Corralejo, 400 m to center',r:4.85,c:263,p:1500,pr:'€50–55/night',t:['surf','yoga','pool'],m:'y',j:'y',d:'Adults-only surf house with pool, garden, coworking, yoga and surf lessons; four private rooms.',rv:'Operator score 9.7/10 across 263 Booking reviews.',url:'https://cocosurfhouse.com/'},
+  {n:'Coliving and Surfing',loc:'Corralejo',r:5.0,c:67,p:900,pr:'~€900+',t:['surf','kite','pool','well'],m:'y',j:'y',d:'Eco-minded coliving with pool, ocean-view coworking, excursions, mindfulness and outdoor cinema.',rv:'5-star Google average; reviewers praise staff and community.',url:'https://coliving-love.pages.dev/colivings/coliving-and-surfing/'},
+  {n:'Chakra House Fuerteventura',loc:'Corralejo / El Cotillo',r:4.7,c:128,p:null,pr:'check rates',t:['surf','well'],m:'y',j:'y',d:'Private rooms in a shared boutique guesthouse.',rv:'9.4/10 on Booking.',url:'https://www.booking.com/rooms/region/es/fuerteventura.html'},
+  {n:'Banama Coliving (Casa Roja & houses 1–2)',loc:'Corralejo',r:4.45,c:22,p:1540,pr:'from €1,540',t:['surf','yoga','pool'],m:'y',j:'y',d:'Villa with pool and gym; free daily yoga, surfskate, family dinners and BBQs run by two community managers.',rv:'8.9/10 on Hostelworld; strong on atmosphere and staff.',ct:'Also sells dorm beds; ask for a private room.',url:'https://www.hostelworld.com/hostels/p/329020/banama-coliving-1-coworking-surf-and-yoga/'},
+  {n:'Suiters Coliving Fuerteventura',loc:'Corralejo',r:null,c:null,p:950,pr:'from €950',t:['well'],m:'y',j:'y',d:'Premium private suites, coworking, community dinners and workshops.',url:'https://esim.holafly.com/digital-nomad/coliving-fuerteventura/'},
+  {n:'Galicia Home',loc:'Corralejo harbour',r:4.9,c:7,p:700,pr:'$685–827',t:['yoga'],m:'y',j:'y',d:'Tiny hub 30 m from the sea: two private single rooms with en-suite and AC, yoga space.',url:'https://coliving.com/spaces/6usikisv'}
+ ]},
+ {t:'Las Palmas',sub:'Gran Canaria · Las Canteras city beach',o:6,tz:'Workday 3–11pm',sea:'City surf at La Cícer',air:'~22–24°C',note:'Biggest nomad community in the Canaries. City living, with surf at the end of the street.',H:[
+  {n:'Coliving 1907',loc:'Triana (old town)',r:4.8,c:137,p:1100,pr:'$1,206–1,345',t:['surf'],m:'y',j:'y',d:'Restored 1907 heritage palace with rooftop terrace and 300 Mbps; morning surf sessions at Las Canteras.',rv:'Guests say it was the only place in Las Palmas where they felt a real community.',url:'https://coliving.com/company/coliving-1907'},
+  {n:'Kite & Surf Nomad House',loc:'Near Santa Catalina',r:4.8,c:200,p:null,pr:'from €550',t:['surf','kite'],m:'y',j:'y',d:'Kite and surf specialist house with ocean-view coworking and direct Las Canteras access.',ct:'€550 may be a shared bed; ask about private rooms.',url:'https://coliving-love.pages.dev/colivings/kite-surf-nomad-house/'},
+  {n:'Mozart surf & kite house',loc:'Ciudad Jardín',r:5.0,c:7,p:1270,pr:'$1,416–1,493',t:['surf','kite','well'],m:'y',j:'y',d:'Renovated complex with surf trips, kitesurf trips, group fitness and movie nights.',url:'https://coliving.com/spaces/dgbue4kn'},
+  {n:'García Morato house',loc:'Las Palmas',r:4.8,c:23,p:950,pr:'from $1,090',t:[],m:'y',j:'y',d:'Mid-size coliving with solid reviews.',url:'https://coliving.com/spaces/pwyti9lo'},
+  {n:'EcoIsleta',loc:'La Isleta, by Las Canteras',r:null,c:null,p:700,pr:'from €700',t:['well'],m:'y',j:'y',d:'Sustainable coliving run by a Canarian couple since 2015.',url:'https://coliving-love.pages.dev/colivings/ecoisleta/'},
+  {n:'Secretario Artiles house',loc:'Santa Catalina',r:5.0,c:11,p:1375,pr:'from $1,580',t:[],m:'y',j:'y',d:'Central flat 5 min from the beach.',url:'https://coliving.com/spaces/1rp7ouzj'}
+ ]},
+ {t:'Tenerife',sub:'South coast & valleys',o:6,tz:'Workday 3–11pm',sea:'Atlantic, surf at Las Américas',air:'~22–24°C',note:'Spread out; most colivings sit inland in the south. Pick by vibe rather than beach.',H:[
+  {n:'Cactus Coliving',loc:'Valle San Lorenzo + Adeje',r:4.9,c:120,p:1100,pr:'€1,100–1,400',t:['yoga','well'],m:'y',j:'y',d:'Daily yoga, family dinners, hikes and workshops; rooftop breakfast buffet; 100 Mbps.',rv:'4.9 across 120 reviews; residents call it ideal for a work sprint with a social side.',url:'https://coliving.com/company/cactus-coliving'},
+  {n:'Sunny Coliving Villa',loc:'Golf del Sur',r:null,c:null,p:872,pr:'~€872 avg',t:['surf','yoga','pool'],m:'y',j:'y',d:'Villa with jacuzzi and coworking; monthly guests get a free surf and yoga class plus weekly meetups.',url:'https://www.flatio.com/rent/room/33625-golf_del_sur'},
+  {n:'Costa Adeje coliving house',loc:'Costa Adeje',r:4.5,c:34,p:1700,pr:'$1,912–1,979',t:['surf','yoga'],m:'y',j:'y',d:'Small family-style house: weekly dinners, communal breakfasts, surf and rooftop yoga.',url:'https://coliving.com/spaces/rsiwfrn4'},
+  {n:'Maraya Coliving',loc:'South of Santa Cruz',r:null,c:null,p:1050,pr:'€733–1,379',t:['well'],m:'y',j:'y',d:'Solar-powered, organic garden and shared vegetarian dinners.',url:'https://redwhiteadventures.com/coliving-tenerife/'}
+ ]},
+ {t:'Lanzarote · La Gomera',sub:'Quieter islands',o:6,tz:'Workday 3–11pm',sea:'Famara surf (Lanzarote)',air:'~22–24°C',note:'Smaller, slower communities for people who find Las Palmas too busy.',H:[
+  {n:'Cactus Coliving La Gomera',loc:'San Sebastián de La Gomera',r:5.0,c:32,p:1050,pr:'$1,022–1,388',t:['well'],m:'y',j:'y',d:'Remodeled historic Canarian house; volcanic coast and natural pools.',url:'https://coliving.com/spaces/hafc9onk'},
+  {n:'Pitaya Coliving',loc:'Arrecife, Lanzarote',r:5.0,c:null,p:1200,pr:'€1,200',t:['surf'],m:'y',j:'y',d:'Bohemian house with lagoon-view coworking; surf at Famara, Timanfaya and wine routes.',url:'https://coliving-love.pages.dev/colivings/pitaya-coliving/'}
+ ]}
+]},
+{id:'spain-france',name:'Mainland Spain & France',towns:[
+ {t:'Jávea · Dénia',sub:'Costa Blanca, Mediterranean',o:7,tz:'Workday 4pm–midnight',sea:'Calm Med, no surf',air:'~24°C',note:'Wellness-and-community rather than surf: hiking, kayaking, sailing.',H:[
+  {n:'Sun and Co.',loc:'Jávea old town',r:4.95,c:92,p:910,pr:'from ~$1,048',t:['well'],m:'y',j:'q',d:'One of Europe’s original colivings (since 2015) in a 19th-century house; weekly tapas crawls, skill-shares and daily activities.',rv:'Reviewers call it legendary and kept extending their stays.',ct:'Some reviews say it runs as a hostel in summer; beach is a 30-min walk.',url:'https://coliving.com/company/sun-and-co'},
+  {n:'COCO Coliving Costa Blanca',loc:'Dénia',r:null,c:null,p:null,pr:'check rates',t:['well'],m:'y',j:'y',d:'Mountain-and-sea retreat 1 km from the beach.',url:'https://company-search-maps-astro-site.vercel.app/coliving/coco_coliving__coworking_costa_blanca_4ff2'}
+ ]},
+ {t:'Tarifa · El Palmar',sub:'Andalusia’s wind and surf coast',o:7,tz:'Workday 4pm–midnight',sea:'Kite capital; surf at El Palmar',air:'~23°C',warn:'Coliving season mostly ends by spring.',note:'Lively kite town. Many Tarifa colivings run mid-November to late March and become hostels in summer.',H:[
+  {n:'La Cocotera',loc:'Tarifa, inside the old walls',r:4.7,c:43,p:600,pr:'from $569',t:['kite','surf'],m:'q',j:'n',d:'Very well-equipped coworking and a long-running community.',ct:'Summer = hostel season.',url:'https://coliving.com/company/-1203'},
+  {n:'Nomadico Tarifa',loc:'Tarifa old town',r:null,c:null,p:1010,pr:'from $1,158',t:['kite','surf','yoga'],m:'q',j:'n',d:'Rooftop terrace, yoga, meditation, language classes, kite and surf.',url:'https://coliving.com/spaces/nujk9aj2'},
+  {n:'Coliving El Palmar',loc:'El Palmar, Cádiz',r:null,c:1,p:745,pr:'from $856',t:['surf','pool'],m:'y',j:'y',d:'Four houses with pool and garden coworking next to Andalusia’s best surf beach.',ct:'Only one review.',url:'https://coliving.com/company/coliving-el-palmar'}
+ ]},
+ {t:'Biarritz · Hossegor',sub:'French Basque & Landes surf coast',o:7,tz:'Workday 4pm–midnight',sea:'World-class surf',air:'~19–21°C',warn:'Cooler, pricier, few true colivings.',note:'Surf mecca, but the "social house" options are mostly hostels with private rooms.',H:[
+  {n:'Outsite Biarritz',loc:'Biarritz',r:null,c:null,p:null,pr:'check rates',t:['surf'],m:'y',j:'y',d:'Basque beach house with 300 Mbps and a hot tub.',ct:'Members only.',url:'https://www.outsite.co/locations/biarritz'},
+  {n:'HEJMO',loc:'Seignosse',r:null,c:null,p:null,pr:'€65–160/night (double)',t:['surf'],m:'y',j:'y',d:'Hybrid hostel and coworking with private doubles, bar and restaurant.',url:'https://seignosse-tourisme.com/en/fiche/hejmo-hostel-en'}
+ ]}
+]},
+{id:'med',name:'Italy, Greece & east Med',towns:[
+ {t:'South Sicily & Sardinia',sub:'Italy',o:7,tz:'Workday 4pm–midnight',sea:'Med, kite + some surf',air:'~22–24°C',note:'Small yoga-and-kite houses rather than nomad hubs.',H:[
+  {n:'South Sicily yoga & kite house',loc:'South Sicily',r:4.3,c:39,p:1325,pr:'from $1,523',t:['yoga','kite','surf','well'],m:'y',j:'y',d:'Former yoga and kitesurf retreat with ocean views, meditation, climbing and surf trips.',ct:'Some yoga classes are hard for beginners.',url:'https://coliving.com/spaces/p41d2odm'},
+  {n:'As We Flow',loc:'Porto Cervo, Sardinia',r:5.0,c:5,p:1448,pr:'€1,448',t:['yoga','surf'],m:'y',j:'y',d:'Yoga-led house run by a yoga teacher and a climber.',url:'https://coliving.com/spaces/dh8ltiaf'}
+ ]},
+ {t:'Crete · Paros · Rhodes',sub:'Greece',o:8,tz:'Workday 5pm–1am',sea:'Med',air:'~24°C',warn:'Late workdays.',note:'Short hop to Amman, but your workday ends at 1am.',H:[
+  {n:'Avnea Nomad Village',loc:'Zaros, Crete',r:null,c:null,p:1500,pr:'€1,500',t:['well'],m:'y',j:'y',d:'Mountain-village coliving focused on mindfulness and growth.',url:'https://coliving-love.pages.dev/colivings/avnea-nomad-village/'},
+  {n:'Atsipopoulo villa complex',loc:'Near Rethymno, Crete',r:null,c:null,p:1170,pr:'from $1,344',t:['pool'],m:'y',j:'y',d:'Authentic maisonettes with pool and terrace.',url:'https://coliving.com/spaces/pkzmziji'},
+  {n:'Rhodes digital nomad center',loc:'Rhodes',r:null,c:null,p:null,pr:'check rates',t:['yoga'],m:'y',j:'n',d:'En-suite rooms, coworking, terrace and yoga.',ct:'Runs October to May only.',url:'https://coliving.com/spaces/fec98brz'},
+  {n:'Nomadikas Coliving',loc:'Paros',r:null,c:null,p:null,pr:'check rates',t:['yoga','pool'],m:'y',j:'y',d:'Renovated villa for ~15 with pool, yoga and group dinners.',url:'https://esim.holafly.com/digital-nomad/coliving-greece/'}
+ ]},
+ {t:'Malta · Cyprus · Turkey',sub:'East Med',o:7,tz:'Workday 4pm–1am',sea:'Med',air:'~23–26°C',warn:'Pricey or late hours.',note:'Close to Amman. Malta is on Spain’s clock; Cyprus and Turkey are an hour later.',H:[
+  {n:'Evolve Coliving',loc:'Malta',r:4.7,c:89,p:null,pr:'check rates',t:['well'],m:'y',j:'y',d:'Villa with 12 private rooms and 4 suites; 25–45 crowd, running since 2015.',url:'https://coliving-love.pages.dev/colivings/evolve-coliving/'},
+  {n:'Sangha Coliving',loc:'Paphos, Cyprus',r:null,c:null,p:null,pr:'check rates',t:['pool'],m:'y',j:'y',d:'Two-story villa with pool; weekly networking at a partner coworking.',url:'https://coliving.com/spaces/fze1sm60'},
+  {n:'Paramytha house',loc:'Limassol, Cyprus',r:4.8,c:24,p:null,pr:'check rates',t:[],m:'y',j:'y',d:'Village coliving 12 km from Limassol.',url:'https://coliving.com/spaces/uhkenryx'},
+  {n:'Colive Planet Kaş (May pop-up)',loc:'Kaş, Turkey',r:null,c:null,p:1750,pr:'$1,750–2,000',t:['well'],m:'q',j:'n',d:'Takes over a whole 16-room hotel for May with weekly workshops.',ct:'Past event; check whether it runs in May 2027.',url:'https://lu.ma/487bcy6d'}
+ ]}
+]},
+{id:'morocco-egypt',name:'Morocco & Egypt',towns:[
+ {t:'Taghazout · Tamraght',sub:'Morocco’s surf coast, north of Agadir',o:6,tz:'Workday 3–11pm',sea:'Atlantic point breaks',air:'~23–25°C',note:'Best value surf houses near Europe, on Lisbon time. May is warm with smaller surf than winter.',H:[
+  {n:'SunDesk',loc:'Taghazout',r:4.9,c:171,p:765,pr:'€765–885',t:['surf'],m:'y',j:'y',d:'Two houses with sea-view terraces, a dedicated coworking room, call room and healthy breakfasts.',rv:'Long-stayers praise the community, the food and how much work they got done.',url:'https://colivingcompass.com/region/morocco/coliving/sundesk-taghazout/'},
+  {n:'Nomadico Taghazout Bay',loc:'Tamraght',r:4.9,c:77,p:840,pr:'€840–980',t:['surf'],m:'y',j:'y',d:'Quieter bay setting 10 min from Taghazout; full-time community manager; en-suite private rooms.',url:'https://coliving.com/spaces/bfygsnjv'},
+  {n:'Teddy Pirate',loc:'Taghazout beachfront',r:4.4,c:284,p:1100,pr:'~$36–40/night',t:['surf','yoga','sauna'],m:'y',j:'y',d:'Beachfront coliving and surf camp with rooftop, sauna and surf & yoga packages.',ct:'Some rooms are very small.',url:'https://www.hostelz.com/hostel/484744-Teddy-Pirate---Coliving'},
+  {n:'Adventurekeys',loc:'Taghazout',r:4.4,c:241,p:800,pr:'€800',t:['surf','yoga'],m:'y',j:'y',d:'Ocean-view coworking at 200 Mbps, surf, aerial yoga, hammam and terraces.',ct:'A big budget surf hostel; a little away from the beach.',url:'https://coliving-love.pages.dev/colivings/adventurekeys/'},
+  {n:'Tasga Oudrar surf complex',loc:'Taghazout',r:4.9,c:269,p:1220,pr:'from $1,401',t:['surf','yoga'],m:'y',j:'y',d:'Sea-view complex with surf classes, coworking and meeting rooms.',ct:'Up to 69 residents; dorms on site. 4.9 is Taghazout’s area average.',url:'https://coliving.com/spaces/vwoainxh'}
+ ]},
+ {t:'Imsouane · Essaouira',sub:'Quieter Moroccan coast',o:6,tz:'Workday 3–11pm',sea:'Long right-hand bay wave',air:'~22°C',note:'Village pace; Imsouane’s bay is one of Africa’s longest beginner waves.',H:[
+  {n:'Dar Omnia',loc:'15 min from Essaouira',r:null,c:null,p:null,pr:'check rates',t:['yoga','pool'],m:'y',j:'y',d:'En-suite rooms, pool, yoga, on-site restaurant and weekly networking dinners.',url:'https://coliving.com/company/dar-omnia-c'},
+  {n:'Shaka Ashore',loc:'Imsouane',r:null,c:null,p:null,pr:'check rates',t:['surf'],m:'y',j:'y',d:'Surf house with coworking and rooftop kitchen; private doubles.',url:'https://www.hostelworld.com/hostels/p/341251/shaka-ashore/'},
+  {n:'Dar Mouja',loc:'Imsouane',r:null,c:null,p:null,pr:'check rates',t:['surf'],m:'y',j:'y',d:'Eco surf house 300 m from the beach; every room en-suite; coworking.',url:'https://www.hostelworld.com/hostels/p/337342/dar-mouja/'}
+ ]},
+ {t:'Dahab',sub:'Egypt’s Red Sea, South Sinai',o:8,tz:'Workday 5pm–1am',sea:'Red Sea diving & kite',air:'~32°C',warn:'Weak internet; late hours.',note:'The only real social-house hub in the Middle East. No surf; diving, kiting and yoga.',H:[
+  {n:'Rafiki Oasis',loc:'Dahab center',r:4.9,c:null,p:850,pr:'~$33/night private',t:['yoga','pool','dive'],m:'y',j:'y',d:'Mud-and-stone eco hostel with pool, coworking, yoga and daily trips.',rv:'9.6–9.9/10 on Hostelworld; guests rave about the staff and the social vibe.',ct:'It is a hostel; ask for a double with private bath.',url:'https://www.hostelworld.com/hostels/p/331263/rafiki-oasis/'}
+ ]}
+]}
+];
+
+
+/* ---------- v6: gym/social for existing houses, town types, new city + eastern Europe towns ---------- */
+const EX={
+ 'Coliving Ericeira by Barefoot Portugal':[0,'Yoga room, strong community'],
+ 'Nana House Ericeira':[0,'Yoga classes, surf guiding'],
+ 'Wild Souls Coliving':[1,'Surf, skate, yoga, beach walks, fire pit'],
+ 'Revolta (Coliving Awards 2025 winner)':[1,'Walking tours, founder crowd'],
+ 'Três Bandeiras Co-Living':[1,'Yoga, sauna, community'],
+ 'Ribeira d’Ilhas surf house':[0,'Occasional yoga and group meals; can be quiet'],
+ 'Surf Vida':[1,''],
+ 'Nomadico Ericeira':[0,'Several community events a week'],
+ 'Onda Co-Living':[0,'Sunset terrace crowd'],
+ 'The Mar surf house':[1,'Community dinners, mixers, skill-shares'],
+ 'PipeDream':[0,'Music studio, curated crowd'],
+ 'Costa Pinto coliving':[0,'Community dinners, game nights'],
+ 'Karma Surf Retreat':[0,'Surf & wellness program'],
+ 'Noma Village':[0,'Morning yoga, Pilates, surf, volleyball'],
+ 'Albardeira surf-camp coliving':[0,'Daily yoga, surf lessons'],
+ 'Arrifamar':[0,'Social mixers, game nights'],
+ 'Homeoffice Madeira':[0,'Shared cars for island trips'],
+ 'Ponta Norte':[0,'Wellness sessions'],
+ 'Coco Surfhouse':[0,'Yoga, surf lessons'],
+ 'Coliving and Surfing':[0,'Excursions, mindfulness, outdoor cinema'],
+ 'Banama Coliving (Casa Roja & houses 1–2)':[1,'Daily yoga, surfskate, family dinners, BBQs'],
+ 'Suiters Coliving Fuerteventura':[0,'Community dinners, workshops'],
+ 'Galicia Home':[0,'Yoga space'],
+ 'Coliving 1907':[0,'Surf sessions, food tours'],
+ 'Kite & Surf Nomad House':[0,'Kite & surf crew'],
+ 'Mozart surf & kite house':[0,'Surf & kite trips, group fitness, movie nights'],
+ 'Cactus Coliving':[0,'Daily yoga, family dinners, hikes, workshops'],
+ 'Sunny Coliving Villa':[0,'Free surf & yoga class, weekly meetups'],
+ 'Costa Adeje coliving house':[0,'Weekly dinners, breakfasts, surf, rooftop yoga'],
+ 'Maraya Coliving':[0,'Vegetarian group dinners'],
+ 'Sun and Co.':[0,'Weekly tapas crawl, skill-shares, daily activities'],
+ 'Nomadico Tarifa':[0,'Yoga, meditation, language classes, bar crawls'],
+ 'South Sicily yoga & kite house':[0,'Meditation, climbing, surf & kite trips'],
+ 'As We Flow':[0,'Community meals'],
+ 'Avnea Nomad Village':[0,'Skill-shares, village walks'],
+ 'Evolve Coliving':[0,'25–45 crowd, community events'],
+ 'Sangha Coliving':[0,'Weekly networking at partner coworking'],
+ 'Paramytha house':[0,'Parties, walking tours'],
+ 'Colive Planet Kaş (May pop-up)':[0,'Weekly workshops'],
+ 'SunDesk':[0,'Communal breakfasts'],
+ 'Nomadico Taghazout Bay':[0,'Full-time community manager'],
+ 'Teddy Pirate':[0,'Surf & yoga packages'],
+ 'Adventurekeys':[0,'Games, excursions, hammam'],
+ 'Tasga Oudrar surf complex':[0,'Community dinners, game nights'],
+ 'Dar Omnia':[0,'Weekly networking dinners, yoga'],
+ 'Rafiki Oasis':[0,'Daily trips, film nights, yoga']
+};
+const KIND={'Ericeira':'surf','Peniche · Baleal · Ferrel':'surf','Cascais · Guincho':'both','Lagos':'surf','Sagres · Aljezur':'surf','Madeira':'nature','Azores':'nature','Corralejo · El Cotillo':'surf','Las Palmas':'both','Tenerife':'nature','Lanzarote · La Gomera':'nature','Jávea · Dénia':'nature','Tarifa · El Palmar':'surf','Biarritz · Hossegor':'surf','South Sicily & Sardinia':'nature','Crete · Paros · Rhodes':'nature','Malta · Cyprus · Turkey':'city','Taghazout · Tamraght':'surf','Imsouane · Essaouira':'surf','Dahab':'nature'};
+R.forEach(g=>g.towns.forEach(t=>{t.k=KIND[t.t]||'city';t.H.forEach(h=>{const e=EX[h.n];h.g=e?e[0]:0;h.s=e?e[1]:''})}));
+
+/* restructure: pull Kaş + Dahab into a Turkey & Middle East tab */
+const med=R.find(g=>g.id==='med');const mct=med.towns.find(t=>t.t==='Malta · Cyprus · Turkey');
+const kas=mct.H.filter(h=>h.loc.includes('Turkey'));mct.H=mct.H.filter(h=>!h.loc.includes('Turkey'));
+mct.t='Malta · Cyprus';mct.sub='East Med islands';mct.tz='Workday 4pm–1am';mct.note='Malta is on Spain’s clock; Cyprus is an hour later. Both are a short flight from Amman.';
+const me=R.find(g=>g.id==='morocco-egypt');const dahab=me.towns.find(t=>t.t==='Dahab');me.towns=me.towns.filter(t=>t.t!=='Dahab');me.id='morocco';me.name='Morocco';
+med.name='Italy, Greece, Malta & Cyprus';
+
+const C2=(n,loc,r,c,p,pr,t,g,s,d,url,o={})=>Object.assign({n,loc,r,c,p,pr,t,g,s,d,url,m:'y',j:'y'},o);
+const ADD={
+ portugal:[
+  {t:'Lisbon',sub:'Capital · beaches 30 min by train',k:'city',o:6,tz:'Workday 3–11pm',sea:'Cascais/Carcavelos by train',air:'~22°C',note:'Europe’s biggest nomad scene. City colivings here are about community, not surf; pair with an Ericeira or Peniche stint.',H:[
+   C2('samesame coliving','Baixa',4.8,90,1950,'from $2,240',['well'],0,'Community-led events, terrace, dinner included','Lisbon’s first coliving: two buildings, coworking and an events terrace in Baixa.','https://coliving.com/company/samesame-coliving',{rv:'Recent guests say the events and the other residents made the month.'}),
+   C2('Outsite Lisbon – Cais do Sodré','Cais do Sodré',4.3,null,1280,'from $49/night',[],0,'','25-room Outsite house by the river and nightlife.','https://www.outsite.co/locations/lisbon-cais-do-sodre'),
+   C2('Outsite Lisbon – Intendente','Intendente',4.2,null,1200,'from $46/night',[],0,'','Smaller 8-room Outsite house.','https://www.outsite.co/locations/lisbon-intendente'),
+   C2('Cais do Sodré river apartment','Cais do Sodré',5.0,3,null,'check rates',['well'],0,'Community meals, cooking, language and meditation classes, movie nights','Light-filled flat near Time Out Market with suites.','https://coliving.com/spaces/0tlkdg0u'),
+   C2('My Coliving House Lisbon','Central Lisbon',4.8,34,null,'check rates',[],0,'','Multiple central houses for remote workers and creatives.','https://www.airbnb.com/rooms/1397797729248869274'),
+   C2('Príncipe Real 12#','Príncipe Real',null,null,760,'from $872',[],0,'','Simple private rooms in a chic central neighborhood.','https://coliving.com/spaces/t5ln71qt'),
+   C2('Campolide coliving hub','Campolide',null,null,null,'check rates',['well'],0,'Community meals, game nights, meditation, parties','Modern hub with private rooms, some en-suite.','https://coliving.com/spaces/14kr8rpp'),
+   C2('Nomadico Lisbon','Lisbon',null,null,450,'from €450',[],0,'','Budget-friendly coliving from the Nomadico group.','https://coliving-love.pages.dev/colivings/nomadico/')
+  ]},
+  {t:'Porto',sub:'Portugal’s second city',k:'city',o:6,tz:'Workday 3–11pm',sea:'Atlantic beaches at Foz',air:'~19–21°C',note:'Cooler and cheaper than Lisbon, with a rooftop social hotel.',H:[
+   C2('The Social Hub Porto','Baixa',null,null,null,'check rates',['pool'],0,'Rooftop bar, coworking, hotel events program','Long-stay "social hotel" with rooftop bar and pool and long-stay apartments.','https://thesocialhub.co/porto/stay/extended-stay'),
+   C2('The Campos','Santo Ildefonso',4.6,50,900,'from $1,035',[],0,'','Large 33-room building with private rooms; no events listed.','https://coliving.com/spaces/akgbgquw')
+  ]}
+ ],
+ 'spain-france':[
+  {t:'Valencia',sub:'Spain’s beach city',k:'city',o:7,tz:'Workday 4pm–midnight',sea:'City beaches (Malvarrosa)',air:'~23°C',note:'Huge coliving supply with high ratings; many houses run weekly dinners.',H:[
+   C2('Fontanelles house','Fontanelles',4.9,50,1185,'from $1,362',['well'],1,'Community dinners, game nights, wellness sessions','Gym on site plus a full social calendar.','https://coliving.com/spaces/5irfbysl'),
+   C2('Poeta Querol house','Ciutat Vella (old town)',4.9,44,940,'from $1,079',[],0,'Community dinners, mixers, skill-shares','Old-town coliving with strong reviews.','https://coliving.com/spaces/c4dxuyn8'),
+   C2('Orange Grovs house','Barcheta',4.9,24,950,'from $1,090',[],0,'Dinners, mixers, cooking workshops','Well-reviewed house near the center.','https://coliving.com/spaces/adyke6kp'),
+   C2('Pere Aleixandre house','Ruzafa',4.8,41,1000,'from $1,153',[],0,'Dinners, mixers, skill-shares','In Ruzafa, Valencia’s café-and-nightlife district.','https://coliving.com/spaces/ef7f5hg3'),
+   C2('El Plantio house','El Plantío',4.8,44,975,'$925 + $195/mo fees',[],0,'Dinners, mixers, skill-shares','Suburban house; extra monthly fees.','https://coliving.com/spaces/odakvayz'),
+   C2('Joaquín Costa house','El Ensanche',4.7,50,935,'from $1,073',[],0,'Dinners, mixers, skill-shares','Central Ensanche location.','https://coliving.com/spaces/szw7k8pj'),
+   C2('Cervantes house','Old town',5.0,11,1090,'from $1,253',[],0,'Dinners, skill-shares, cooking','Small old-town house.','https://coliving.com/spaces/0k1ssgtf'),
+   C2('Benicadell house','Salem',5.0,10,1660,'from $1,906',[],1,'Dinners, mixers, cooking','Premium house with gym.','https://coliving.com/spaces/z6cnej2d')
+  ]},
+  {t:'Málaga',sub:'Costa del Sol tech city',k:'city',o:7,tz:'Workday 4pm–midnight',sea:'City beaches',air:'~24°C',note:'Warmest big city in Spain in May; strong tech scene.',H:[
+   C2('Suiters Málaga (Lazcano)','Centro',5.0,18,1075,'from $1,233',[],1,'Community dinners','Premium central coliving with private bathrooms; ask for a room away from bar noise.','https://coliving.com/spaces/hjj5fyto'),
+   C2('Severo Ochoa house','Campanillas',5.0,22,975,'$1,121 + $570 fees',[],0,'Community dinners','Suburban house; one-time fees on top.','https://coliving.com/spaces/xlodeksm',{ct:'Out of the center; $570 in extra fees.'}),
+   C2('Octavio Paz collective','Hacienda Cabello',3.8,50,1105,'from $1,271',['pool','yoga'],1,'Dinners, mixers, networking, game nights, wellness','Big complex with pool, gym and yoga space.','https://coliving.com/spaces/wmunctlg',{ct:'Lowest rating in town (3.8).'}),
+   C2('Bresca house','Bailén-Miraflores',null,null,615,'from $706',[],1,'Dinners, mixers, cooking','Budget rooms with gym; mostly students and young professionals.','https://coliving.com/spaces/q7o3fvcb')
+  ]},
+  {t:'Barcelona',sub:'Big-city energy + beach',k:'city',o:7,tz:'Workday 4pm–midnight',sea:'City beaches',air:'~22°C',note:'30+ colivings; many have 100+ reviews at 5.0. The Social Hub is the "social hotel" option.',H:[
+   C2('Gran de Gràcia house','Gràcia',5.0,100,825,'from $948',[],0,'Community events','Top-rated house in Gràcia’s village-like streets.','https://coliving.com/spaces/mcukklrt'),
+   C2('Unió V house','Gothic Quarter',4.9,100,890,'from $1,024',[],1,'Community events','Gym on site, central old town.','https://coliving.com/spaces/1zlwmrgm'),
+   C2('Escudellers house','Gothic Quarter',4.8,50,795,'from $915',[],1,'Community events','Gym on site; lively (noisy) street.','https://coliving.com/spaces/fqgxdee7'),
+   C2('Escorial house','Gràcia',5.0,100,730,'from $839',[],0,'Community events','Good value in Gràcia.','https://coliving.com/spaces/rfoigcah'),
+   C2('Pelai II house','L’Eixample',5.0,100,815,'from $937',[],0,'Community events','Central Eixample.','https://coliving.com/spaces/qimt5psk'),
+   C2('Guàrdia house','Ciutat Vella',5.0,100,890,'from $1,024',[],0,'Community events','Old-town house.','https://coliving.com/spaces/lx6fmpss'),
+   C2('García Lorca house','Castelldefels (beach town)',5.0,10,710,'from $817',[],1,'Community events','Beach suburb 20 min from the city; gym on site.','https://coliving.com/spaces/uyhqbog9'),
+   C2('Zona Franca house','Sants-Montjuïc',4.9,20,745,'from $855',['well'],0,'Group fitness classes, events','Value pick near Montjuïc.','https://coliving.com/spaces/h4d72z0r'),
+   C2('The Social Hub Barcelona','Poblenou',null,null,1450,'€1,382–1,548',[],0,'Rooftop terrace, coworking, full hotel events agenda','Long-stay social hotel near the beach in the tech district.','https://production.thestudenthotel.com/barcelona-poblenou/extended-stay')
+  ]},
+  {t:'Madrid',sub:'Capital, inland',k:'city',o:7,tz:'Workday 4pm–midnight',sea:'No beach',air:'~22–25°C',note:'64 colivings, several with gyms; no sea, but huge social scene.',H:[
+   C2('Cuatro Caminos 8','Tetuán',5.0,24,925,'from $1,062',[],1,'Mixers, dinners, skill-shares','Gym on site.','https://coliving.com/spaces/1pwbqdoa'),
+   C2('Ciudad de Barcelona house','Retiro',5.0,21,1040,'from $1,198',[],1,'Mixers, cooking, game nights','Next to Retiro park; gym on site.','https://coliving.com/spaces/ftpsuznt'),
+   C2('Olavide 12','Chamberí',5.0,19,955,'from $1,100',[],1,'Dinners, mixers, networking','Gym in a classic central neighborhood.','https://coliving.com/spaces/phur7qil'),
+   C2('Nuño Gómez house','Sierra foothills',4.9,100,665,'from $764',[],0,'Dinners, mixers','Countryside base outside the city.','https://coliving.com/spaces/tl6bxm1b')
+  ]},
+  {t:'San Sebastián · Zarautz',sub:'Basque surf city',k:'both',o:7,tz:'Workday 4pm–midnight',sea:'City surf at Zurriola',air:'~18–20°C',warn:'Cool water in May.',note:'World-class food and city surf. The Social Hub is the standout social hotel.',H:[
+   C2('The Social Hub San Sebastián','Egia',null,null,null,'check rates',['pool'],0,'Rooftop bar & pool, coworking, hotel events','Long-stay social hotel with rooftop pool, monthly cleaning and workspaces.','https://thesocialhub.co/san-sebastian/stay/extended-stay'),
+   C2('Zarautz Surf House','Zarautz',4.55,14,null,'check rates',['surf'],0,'','Eco-renovated surf house with coworking, near the beach.','https://www.hostelworld.com/hostels/p/313759/zarautz-surf-house/'),
+   C2('Surfing Etxea','Gros, by Zurriola',4.5,2,null,'check rates',['surf'],0,'','Surf hostel next to the city’s best break; private suite with terrace.','https://www.hostelworld.com/hosteldetails.php/Surfing-Etxea/San-Sebastian/77651',{ct:'Hostel; few reviews.'})
+  ]}
+ ],
+ med:[
+  {t:'Rome',sub:'Italy',k:'city',o:7,tz:'Workday 4pm–midnight',sea:'No beach',air:'~23°C',note:'Few colivings, but a big Social Hub.',H:[
+   C2('Colle Casette','Rome hills',4.8,50,775,'from $893',[],1,'Dinners, mixers, skill-shares','Hillside house with gym; outside the center.','https://coliving.com/spaces/jhm3pzaf'),
+   C2('Glorioso house','Trastevere',5.0,7,845,'from $970',[],0,'Dinners, mixers, cooking','Small house in Trastevere.','https://coliving.com/spaces/krc9o6eh'),
+   C2('The Social Hub Rome','San Lorenzo',null,null,null,'check rates',[],0,'Hotel events, coworking','392-room social hotel by Termini.','https://production.thestudenthotel.com/rome/extended-stay/')
+  ]}
+ ],
+ balkans:[
+  {t:'Kotor Bay · Tivat',sub:'Montenegro’s Adriatic fjord',k:'nature',o:7,tz:'Workday 4pm–midnight',sea:'Adriatic bay',air:'~22°C',note:'Dramatic, cheap, growing scene. Visit before cruise-ship summer.',H:[
+   C2('Kotor Nest','Kotor Old Town',null,null,900,'€900',[],0,'Bay kayaking, coastal trips','20-room coliving inside the UNESCO old town, 400 Mbps.','https://coliving-love.pages.dev/colivings/kotor-nest/'),
+   C2('Nomio','Tivat',null,null,null,'check rates',['pool'],1,'Boat trips, hikes','Upscale apartments, rooftop coworking, infinity pool and gym.','https://coliving-love.pages.dev/colivings/nomio/'),
+   C2('Njivice country house','Herceg Novi',5.0,40,345,'from $393',[],0,'','Country house with terrace and workspace.','https://coliving.com/spaces/wt14vzgy',{ct:'From-price may be shared bathroom.'}),
+   C2('Kavač coliving hub','Kavač, above Tivat',4.0,23,null,'$545–5,800',['well'],1,'Dinners, meetups, live music nights','Big resort-style hub with gym, spa and rooftop café-bar.','https://coliving.com/spaces/c154rucu',{ct:'Listed room prices range wildly; confirm.'})
+  ]},
+  {t:'Bansko',sub:'Bulgaria · Europe’s nomad mountain town',k:'nature',o:8,tz:'Workday 5pm–1am',sea:'No sea; mountains',air:'~18–20°C',warn:'Late hours; not coastal.',note:'The most social coliving town in Europe: Bansko Nomad Fest drew 1,000+ people in 2026.',H:[
+   C2('Coliving Bansko','Bansko',null,null,550,'€499–679',['pool','well'],1,'Daily events, music venue, gaming room','All-in membership: coliving, coworking, gym, spa and pool.','https://coworkingbansko.com/coliving'),
+   C2('Four Leaf Clover','Bansko',null,null,null,'check rates',['pool'],1,'','Running since 2008: pool, gym, game room.','https://coliving-love.pages.dev/colivings/four-leaf-clover/'),
+   C2('Designer spa apartment','Bansko',null,null,1025,'from $1,180',['pool','yoga'],1,'Nomad Fest events','Apartment-style coliving with gym, pool and yoga space.','https://coliving.com/spaces/dhzouhzv'),
+   C2('Yavor house','Bansko',4.3,34,295,'from $337',[],0,'Community dinners','Cheapest rated option.','https://coliving.com/spaces/6agtubyz')
+  ]},
+  {t:'Sofia · Black Sea',sub:'Bulgaria',k:'city',o:8,tz:'Workday 5pm–1am',sea:'Black Sea at Balchik',air:'~20°C',note:'Capital coliving with gym, plus a beach house on the Black Sea.',H:[
+   C2('Doctor Yordan Yosifov complex','Sofia',4.3,100,1010,'from $1,227',[],1,'Dinners, mixers','Big complex with gym and meeting rooms.','https://coliving.com/en/spaces/hji4l6in'),
+   C2('Ovcharovski Beach house','Balchik',null,null,490,'from $565',[],0,'Dinners, game nights','Black Sea beach coliving.','https://coliving.com/spaces/keez6sye')
+  ]},
+  {t:'Tirana',sub:'Albania’s capital',k:'city',o:7,tz:'Workday 4pm–midnight',sea:'Beaches 45 min away',air:'~24°C',note:'Cheapest capital on the list; young scene.',H:[
+   C2('Nomad Island','Central Tirana',null,null,550,'€450–650',[],0,'Creative community','Tirana’s first coliving, in a restored 1920s villa with en-suite rooms.','https://company-search-maps-astro-site.vercel.app/coliving/nomad_island__coliving_tirana_vyjp'),
+   C2('Trip’n Chill Zone','Tirana',4.6,null,null,'check rates',[],0,'','Private rooms and coworking.','https://www.hostelworld.com/hostels/p/323741/trip-n-hostel-chill-zone/',{ct:'One review calls the culture cliquey.'})
+  ]},
+  {t:'Split',sub:'Croatia',k:'city',o:7,tz:'Workday 4pm–midnight',sea:'Adriatic',air:'~22°C',warn:'Few true colivings.',note:'Beautiful, but true colivings are rare; most options are hostels with private rooms.',H:[
+   C2('Hostel Dvor','Split',4.75,1236,2200,'from $74/night private',[],0,'Social hostel','Best-rated hostel with private rooms in Split.','https://www.hostelz.com/en/hostels-in-split-with-private-rooms',{ct:'Hostel, not a coliving; nightly pricing.'})
+  ]},
+  {t:'Batumi',sub:'Georgia’s Black Sea city',k:'city',o:9,tz:'Workday 6pm–2am',sea:'Black Sea',air:'~20°C',warn:'Very late hours.',note:'Ultra cheap, but your workday ends at 2am.',H:[
+   C2('Batumi coliving','Batumi',null,null,350,'from $400',['well'],0,'Cultural outings, wellness sessions','Budget coliving in the seaside city.','https://coliving.com/spaces/jack4ijh')
+  ]}
+ ],
+ turkeyme:[
+  {t:'Istanbul',sub:'Turkey',k:'city',o:8,tz:'Workday 5pm–1am',sea:'Bosphorus',air:'~20°C',note:'Huge city, small coliving supply.',H:[
+   C2('Kadıköy nest','Kadıköy (Asian side)',4.2,42,375,'$431–812',[],0,'Dinners, meetups, networking','Cozy coliving with private studios, 500 Mbps.','https://coliving.com/spaces/hyi3ydy3'),
+   C2('Colony Coliving','Kağıthane',null,null,null,'check rates',['pool'],1,'In-building social spaces','Large coliving building with rooftop gym, indoor pool and Turkish bath.','https://esim.holafly.com/digital-nomad/coliving-istanbul/')
+  ]}
+ ]
+};
+ADD.portugal.forEach(t=>R.find(g=>g.id==='portugal').towns.push(t));
+ADD['spain-france'].forEach(t=>R.find(g=>g.id==='spain-france').towns.push(t));
+ADD.med.forEach(t=>med.towns.push(t));
+const ath=med.towns.find(t=>t.t==='Crete · Paros · Rhodes');ath.t='Athens · Crete · Paros · Rhodes';ath.k='nature';
+ath.H.push(C2('Kallifrona house','Kypseli, Athens',4.6,5,615,'from $708',[],0,'Mixers, dinners, game nights','Athens city coliving.','https://coliving.com/spaces/esfawzib'));
+mct.H.push(C2('Triq Il-Venew house','San Gwann, Malta',4.7,50,935,'from $1,073',[],0,'Dinners, meetups, mixers','25–45 nomad community.','https://coliving.com/spaces/y9x6u7d2'));
+R.splice(R.findIndex(g=>g.id==='morocco'),0,{id:'balkans',name:'Balkans & eastern Europe',towns:ADD.balkans},{id:'turkeyme',name:'Turkey & Middle East',towns:[...ADD.turkeyme,{t:'Kaş',sub:'Turkish Riviera',k:'nature',o:8,tz:'Workday 5pm–1am',sea:'Med, diving',air:'~25°C',note:'Mostly pop-ups and yoga retreats; Antalya itself had no colivings listed.',H:kas},{...dahab,k:'nature'}]});
+R.forEach(g=>g.towns.forEach(t=>t.H.forEach(h=>{if(h.g==null)h.g=0;if(h.s==null)h.s=''})));
+
+/* ---------- ranking: Bayesian rating (prior 4.5 @ 10 reviews) 70% + price 30% ---------- */
+const score=h=>{const n=h.c??10;const b=h.r==null?4.0:(h.r*n+4.5*10)/(n+10);const p=h.p??1400;return b/5*70+(1-Math.min(p,2500)/2500)*30};
+let tn=0;R.forEach(g=>g.towns.forEach(t=>{t.no=++tn;t.H.sort((a,b)=>score(b)-score(a));t.H.forEach((h,i)=>h.rank=i+1)}));
+
+const tagName={surf:'Surf',yoga:'Yoga',pool:'Pool',well:'Wellness',sauna:'Sauna',kite:'Kite',dive:'Diving'};
+const stars=r=>r==null?'':'★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r));
+const av=c=>({y:['y','✓'],q:['q','check'],n:['n','✕']})[c];
+
+const card=(h)=>{const top=h.rank===1;
+ const rn=h.c!=null?`${h.c}${h.c>=100?'+':''} reviews`:(h.r!=null?'rating':'no rating found');
+ const m=av(h.m),j=av(h.j);const lab={y:'✓',q:'?',n:'✕'};
+ const comm=(h.s?esc(h.s):'<span class="na">No program listed</span>')+(h.g?'<span class="gymok">· Gym on site</span>':'');
+ return `<article class="cd${top?' top':''}">
+ <div class="id"><span class="rkl">${top?'#1 in town':'#'+h.rank+' in town'}</span><h3>${esc(h.n)}</h3><span class="loc">${esc(h.loc)}</span></div>
+ <div class="mid"><p>${esc(h.d)}</p>
+  <dl class="rows"><dt>Community</dt><dd>${comm}</dd>
+  ${h.t.length?`<dt>Activities</dt><dd><div class="cl">${h.t.map(t=>`<span class="ch">${tagName[t]}</span>`).join('')}</div></dd>`:''}
+  <dt>Open</dt><dd><span class="av ${m[0]}">${lab[m[0]]} May</span><span class="av ${j[0]}">${lab[j[0]]} June 7+</span></dd></dl></div>
+ <div class="side"><div class="big"><span>${esc(rn)}</span><b>${h.r!=null?h.r.toFixed(1):'–'}</b>${h.r!=null?`<div class="st">${stars(h.r)}</div>`:''}</div>
+  <div class="big pr"><span>Private room/mo</span><b>${esc(h.pr)}</b></div>
+  <div class="go"><a href="${esc(h.url)}" target="_blank" rel="noopener">Photos &amp; listing ↗</a></div></div>
+ ${h.ct?`<div class="warn">⚠ ${esc(h.ct)}</div>`:''}</article>`};
+
+const tid=t=>'t-'+t.t.replace(/[^a-z]/gi,'').toLowerCase();
+const townHTML=(t)=>`<section class="town" id="${tid(t)}">
+ <div class="thead"><span class="kind">${{surf:'Surf town',city:'City',both:'Surf + city',nature:'Nature & islands'}[t.k]} · ${t.H.length} houses</span><h2>${esc(t.t)}</h2><span class="sub">${esc(t.sub)}</span>
+ <ul class="facts"><li><span>Workday</span>${esc(t.tz.replace('Workday ',''))}</li><li><span>May</span>${esc(t.air)}</li><li><span>Sea</span>${esc(t.sea)}</li>${t.warn?`<li class="w">⚠ ${esc(t.warn)}</li>`:''}</ul>
+ <p>${esc(t.note)}</p></div>
+ <div class="cards">${t.H.map(card).join('')}</div></section>`;
+
+/* ---------- plan tab ---------- */
+const C=[["Lisbon / Ericeira",6],["Canaries",6],["Taghazout",6],["Valencia / BCN / Madrid",7],["Kotor / Tirana",7],["Rome / Malta",7],["Athens / Cyprus",8],["Bansko / Istanbul",8],["Dahab",8],["Batumi",9]];
+const total=R.reduce((s,g)=>s+g.towns.reduce((a,t)=>a+t.H.length,0),0);
+const towns=R.reduce((s,g)=>s+g.towns.length,0);
+const plan=`<div class="plan">
+<section class="band sec"><div class="wrap">
+ <h2>The five houses I'd book first</h2><p class="lede">These weigh review volume and the private-room setup more heavily than the in-town score, so they don't always carry the #1 badge. All run as colivings in May.</p>
+ <div class="grid3">
+  <div class="pk"><span class="no"><i>01</i>Ericeira, Portugal</span><b>Coliving Ericeira by Barefoot Portugal</b><p>4.9 across 119 reviews, en-suite rooms, pool and yoga room in the surf valley. About €950–1,500.</p><a href="#portugal">See Ericeira ↓</a></div>
+  <div class="pk"><span class="no"><i>02</i>Taghazout, Morocco</span><b>SunDesk</b><p>4.9 across 171 reviews and the best value on the list at €765–885 a month, on Lisbon time.</p><a href="#morocco-egypt">See Taghazout ↓</a></div>
+  <div class="pk"><span class="no"><i>03</i>Baleal, Portugal</span><b>Onda Co-Living</b><p>A perfect 5.0 across 30 reviews, 100 m from the beach, from about $1,017.</p><a href="#portugal">See Peniche ↓</a></div>
+  <div class="pk"><span class="no"><i>04</i>Corralejo, Fuerteventura</span><b>Coco Surfhouse</b><p>9.7/10 across 263 reviews; adults-only, pool, yoga and surf lessons. Warmest of the five.</p><a href="#canaries">See Corralejo ↓</a></div>
+  <div class="pk"><span class="no"><i>05</i>Tenerife</span><b>Cactus Coliving</b><p>4.9 across 120 reviews; daily yoga and family dinners. €1,100 private, €1,400 en-suite.</p><a href="#canaries">See Tenerife ↓</a></div>
+  <div class="pk dark"><span class="no"><i>${total}</i>houses</span><b>${towns} towns · 15 countries</b><p>Ranked inside each town: 70% reviews (weighted by count), 30% price; unrated houses sit at the bottom.</p><a href="#portugal">Start browsing ↓</a></div>
+ </div>
+</div></section>
+<section class="band sec alt"><div class="wrap">
+ <h2>Your two date windows</h2>
+ <div class="win">
+  <div class="wn rec"><b>Recommended: May 1 – 28</b><ul><li>All but a handful of houses are running as colivings; check-flags are on the cards.</li><li>Shoulder-season prices; summer rates rise from June.</li><li>Fly to Amman May 28 or 29, a day of buffer before the wedding.</li></ul></div>
+  <div class="wn"><b>Alternative: June 7 onward</b><ul><li>Several houses stop coliving at the end of May: Nomadico Ericeira, Tarifa’s colivings, Rhodes, Lagos surf camps.</li><li>Portugal and Spain move into high season; expect higher prices and party crowds.</li><li>Flags on each card show May and June status.</li></ul></div>
+ </div>
+</div></section>
+<section class="band sec alt"><div class="wrap">
+ <h2>Split the month: 2 weeks surf, 2 weeks city</h2><p class="lede">Pairs that sit close together, so the move is a train, bus or short flight. End in the city with the best flights to Amman.</p>
+ <div class="pairs">${[
+  ['Ericeira','Lisbon','40 min apart. Surf house in Ericeira, then samesame or Outsite in Lisbon; fly to Amman from Lisbon.','#portugal'],
+  ['Peniche / Baleal','Lisbon','About 1 hour apart. Onda or The Mar for surf, then Lisbon’s city scene.','#portugal'],
+  ['Corralejo','Las Palmas','Both in the Canaries, same Lisbon-style hours. Kite and surf in Fuerteventura, then Las Palmas city life.','#canaries'],
+  ['Tarifa / El Palmar','Málaga','Kite and surf in Andalusia, then Málaga’s colivings and tech scene. Check Tarifa’s May season first.','#spain-france'],
+  ['Jávea (Sun and Co.)','Valencia','Same coast. Europe’s original coliving, then Valencia’s 4.9-rated houses with gyms and weekly dinners.','#spain-france'],
+  ['Kotor Bay','Tirana or Bansko','Adriatic coast, then a cheap capital or Europe’s most social nomad town. Latest workday of these pairs.','#balkans']
+ ].map(([a,b,d,h],i)=>`<div class="pair"><div class="pp"><span>Weeks 1–2</span><b>${a}</b></div><div class="arrow">→</div><div class="pp"><span>Weeks 3–4</span><b>${b}</b></div><p>${d}</p><a href="${h}">Browse ↓</a></div>`).join('')}</div>
+</div></section>
+<section class="band sec"><div class="wrap">
+ <h2>Where your workday lands</h2><p class="mut" style="max-width:68ch">Austin is on CDT (UTC−5) in May. Orange marks work hours after 10pm local time.</p>
+ <div class="ctl" role="group" aria-label="Your US Central work hours"><button data-s="8" aria-pressed="false">8am–4pm CT</button><button data-s="9" aria-pressed="true">9am–5pm CT</button><button data-s="10" aria-pressed="false">10am–6pm CT</button></div>
+ <div id="rows"></div><div class="axis"><span></span><div><span>12am</span><span>6am</span><span>noon</span><span>6pm</span><span>12am</span></div><span></span></div>
+</div></section>
+<section class="band sec alt"><div class="wrap">
+ <h2>Left off on purpose</h2>
+ <ul class="excl">
+  <li>Party and budget surf hostels (Stoke Travel camps, Destination Hostels’ dorm-first houses, Corralejo’s Amazzzing hub at 3.9 on Hostelworld).</li>
+  <li>Selina: the chain went into administration in 2024 and its Israel operation closed.</li>
+  <li>Outsite Porto (2.8 rating) and city colivings in Lisbon, Barcelona and Valencia with no wellness or surf program.</li>
+  <li>Week-long surf or yoga retreats (Tiny Whale, Soul & Surf, Algarve Watersport): great, but priced per week, not per month.</li>
+  <li>Tel Aviv: coliving.com lists no colivings there, and Israel is under a Level 3 "Reconsider travel" advisory with airlines able to cut flights at short notice.</li><li>Antalya: no colivings listed; Kaş runs pop-ups only.</li><li>Amman itself: Jordan is under a Level 3 "Reconsider travel" advisory; keep the Amman leg refundable.</li>
+ </ul>
+</div></section></div>`;
+
+/* ---------- city costs tab (kept from earlier) ---------- */
+const CC=[["Las Palmas","€1,050–1,500","3–11pm"],["Lagos","€560–670 room","3–11pm"],["Ericeira","€800–1,500 private","3–11pm"],["Lisbon","€855–1,500 studio","3–11pm"],["Athens Riviera","€800–1,750","5pm–1am"],["Málaga","€1,400+","4pm–midnight"],["Barcelona","~€1,460–1,500","4pm–midnight"],["Paphos / Limassol","€1,500–2,000","5pm–1am"],["Antalya / Kaş","~$450 long-term","5pm–1am"],["Saranda","~$450 1BR","4pm–midnight"],["Dahab","$200–400 studio","5pm–1am"]];
+const costs=`<section class="band sec"><div class="wrap"><h2>City apartment costs (from the first version)</h2><p class="mut">For a private room or studio for a month without the social-house setup.</p>
+<table class="stack"><thead><tr><th>City</th><th>Housing / month</th><th>Your 9–5 CT, local</th></tr></thead><tbody>${CC.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join('')}</tbody></table></div></section>`;
+
+/* ---------- render ---------- */
+const allTowns=R.flatMap(g=>g.towns.map(t=>({...t,rg:g.name})));
+const views=[{id:'plan',name:'Plan',n:''},{id:'all',name:'All houses',n:total},...R.map(g=>({id:g.id,name:g.name,n:g.towns.reduce((a,t)=>a+t.H.length,0)})),{id:'costs',name:'City costs',n:''}];
+document.getElementById('tabs').innerHTML=views.map(v=>`<a href="#${v.id}" data-t="${v.id}">${esc(v.name)}${v.n?`<span>${v.n}</span>`:''}</a>`).join('');
+const M=document.getElementById('main');
+const filt=`<div class="fbox" role="search" aria-label="Filter houses">
+ <div><span class="fl">Town type</span><div class="seg" role="group" aria-label="Town type">${[['all','All'],['surf','Surf towns'],['city','Cities'],['nature','Nature & islands']].map(([f,l],i)=>`<button data-k="${f}" aria-pressed="${i===0}">${l}</button>`).join('')}</div></div>
+ <div><span class="fl">Must have</span><div class="checks" role="group" aria-label="Must have">${[['gym','Gym on site'],['social','Social program'],['yoga','Yoga / wellness'],['pool','Pool'],['cheap','Under €1,000'],['may','Open in May']].map(([f,l])=>`<button data-a="${f}" aria-pressed="false">${l}</button>`).join('')}</div></div>
+ <div class="fres"><p class="cnt"></p><button class="fclear" type="button">Clear filters</button></div></div>`;
+const regionBody=(id,towns,grouped)=>`<div id="v-${id}" class="view" hidden><div class="band" style="padding-top:20px"><div class="wrap">
+ <div class="rhead"><b>Jump to</b><div class="jump">${towns.map(t=>`<a href="#${id}" data-jump="${tid(t)}-${id}">${esc(t.t)}</a>`).join('')}</div></div>${filt}
+ <div class="tw"></div></div></div></div>`;
+M.innerHTML=`<div id="v-plan" class="view">${plan}</div>`+regionBody('all',allTowns,true)+R.map(g=>regionBody(g.id,g.towns)).join('')+`<div id="v-costs" class="view" hidden>${costs}</div>`;
+const pass=(t,h,st)=>{if(st.k==='surf'&&!(t.k==='surf'||t.k==='both'))return false;if(st.k==='city'&&!(t.k==='city'||t.k==='both'))return false;if(st.k==='nature'&&t.k!=='nature')return false;
+ for(const a of st.a){if(a==='gym'&&!h.g)return false;if(a==='social'&&!h.s)return false;if(a==='pool'&&!h.t.includes('pool'))return false;if(a==='yoga'&&!(h.t.includes('yoga')||h.t.includes('well')||h.t.includes('sauna')))return false;if(a==='cheap'&&!(h.p!=null&&h.p<1000))return false;if(a==='may'&&h.m!=='y')return false}return true};
+const paint=(V,towns,id,st)=>{let n=0,tc=0;const html=towns.map(t=>{const L=t.H.filter(h=>pass(t,h,st));if(!L.length)return'';n+=L.length;tc++;
+  const head=id==='all'?`<span class="rgl">${esc(t.rg)}</span>`:'';return head+townHTML({...t,H:L}).replace(`id="${tid(t)}"`,`id="${tid(t)}-${id}"`)}).join('');
+ V.querySelector('.tw').innerHTML=html||'<p class="mut" style="margin-top:24px">No houses match these filters.</p>';
+ V.querySelector('.cnt').innerHTML=`${n} houses<small>in ${tc} towns</small>`;
+ V.querySelectorAll('.jump a').forEach(a=>{a.hidden=!V.querySelector('#'+CSS.escape(a.dataset.jump))})};
+[['all',allTowns],...R.map(g=>[g.id,g.towns])].forEach(([id,towns])=>{const V=document.getElementById('v-'+id);const st={k:'all',a:new Set()};
+ V.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{V.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));st.k=b.dataset.k;paint(V,towns,id,st)}));
+ V.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);on?st.a.add(b.dataset.a):st.a.delete(b.dataset.a);paint(V,towns,id,st)}));
+ V.querySelector('.fclear').addEventListener('click',()=>{st.k='all';st.a.clear();V.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==='all'));V.querySelectorAll('[data-a]').forEach(x=>x.setAttribute('aria-pressed','false'));paint(V,towns,id,st)});
+ paint(V,towns,id,st)});
+const rows=document.getElementById('rows');
+const drawRows=st=>{rows.innerHTML=C.map(([n,o])=>{const a=st+o;let bars='';for(let h=a;h<a+8;h++){const l=h%24,late=l>=22||l<6;bars+=`<i${late?' class="late"':''} style="left:${l/24*100}%;width:calc(${100/24}% + 1px)"></i>`}
+ return `<div class="row"><span class="n">${esc(n)}</span><div class="trk"><em style="left:25%"></em><em style="left:50%"></em><em style="left:75%"></em>${bars}</div><span class="t">${fmt(a)}–${fmt(a+8)}</span></div>`}).join('')};
+drawRows(9);
+document.querySelectorAll('.ctl button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.ctl button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawRows(+b.dataset.s)}));
+
+document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();document.getElementById(a.dataset.jump)?.scrollIntoView({behavior:'smooth'})});
+document.getElementById('cov').textContent=`${total} houses`;document.getElementById('cov2').textContent=`${towns} towns · 15 countries`;
+const ids=views.map(v=>v.id);
+const route=()=>{const h=location.hash.slice(1);const v=ids.includes(h)?h:'plan';
+ ids.forEach(x=>{document.getElementById('v-'+x).hidden=x!==v});
+ document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.t===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});};
+addEventListener('hashchange',()=>{route();scrollTo({top:0})});route();
+}
+</script>
+</body>
+</html>
