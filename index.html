@@ -160,6 +160,38 @@ footer{background:var(--abyss)}footer small{color:#9fb3c9}
 @media(max-width:640px){.rows{grid-template-columns:1fr;gap:2px 0}.rows dd{margin-bottom:8px}.seg{display:flex;flex-wrap:wrap}.seg button{flex:1 1 auto}.cd{grid-template-columns:1fr;padding:22px}.side{grid-template-columns:auto auto}.go{grid-column:1/-1;justify-self:stretch}.go a{width:100%}
  .row,.axis{grid-template-columns:110px minmax(0,1fr)}.row .t,.axis>span:last-child{display:none}
  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 14px!important;padding-inline-start:8.5em!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);white-space:normal}}
+/* favorites */
+.go{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.fvb{font:700 15px "Archivo",sans-serif;min-height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--abyss);background:#fff;color:var(--abyss);cursor:pointer;white-space:nowrap}
+.fvb:hover{background:#eef4fa}.fvb[aria-pressed=true]{background:#ffe3dc;border-color:#d9573b;color:#a3321c}
+.fvb:focus-visible,.fvdel:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.fvz{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;margin-top:2px}
+.fvh{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#a3321c;margin-bottom:6px}
+.fvn{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fvn li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:15px;color:#1d3047;background:#fff6f3;border-radius:10px;padding:8px 12px}
+.fvn .who{font-weight:800;color:#a3321c}.fvn .why{flex:1 1 260px}.fvn .when{font-size:12px;color:var(--mute)}
+.fvdel{font:600 12px "Archivo",sans-serif;background:none;border:0;color:var(--ocean);text-decoration:underline;cursor:pointer;padding:2px}
+#v-favs h2{font-size:clamp(44px,6vw,76px)}
+.fvint{color:#d6e1ee;max-width:60ch;margin:10px 0 24px}
+.fvempty{background:rgba(255,255,255,.08);border-radius:14px;padding:20px;color:#d6e1ee}.fvempty a{color:var(--mint)}
+#fvlist{display:grid;gap:14px}
+.fvc{background:#fff;color:var(--ink);border-radius:20px;padding:22px 26px}
+.fvtop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 24px;align-items:center;margin-bottom:12px}
+.fvc .rkl{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.fvc h3{font:800 26px/1.1 "Archivo",sans-serif;font-stretch:112%;margin:4px 0}.fvc .loc{color:#3a4f66;font-size:15px}
+.fvact{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.fvcount{font:800 28px "Archivo",sans-serif;color:#a3321c;margin-right:6px}
+.fvact a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;background:var(--abyss);color:var(--cream);text-decoration:none;font-weight:700;border-radius:12px}
+.fvd{border:0;border-radius:20px;padding:0;width:min(460px,92vw);color:var(--ink)}.fvd::backdrop{background:rgba(6,20,42,.6)}
+.fvf{padding:24px;display:grid;gap:14px}.fvf .fl{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.fvf h3{font:800 24px/1.1 "Archivo",sans-serif;font-stretch:110%;margin:-6px 0 0}
+.fvf label{display:grid;gap:6px;font-weight:700;font-size:14px}.fvf small{font-weight:500;color:var(--mute)}
+.fvf input,.fvf textarea{font:16px "Archivo",sans-serif;padding:10px 12px;border:1.5px solid #9fb0c2;border-radius:10px;color:var(--ink);resize:vertical}
+.fvf input:focus,.fvf textarea:focus{outline:3px solid var(--teal);outline-offset:1px;border-color:var(--ink)}
+.fverr{margin:0;color:#a3321c;font-size:14px}
+.fvbtns{display:flex;justify-content:flex-end;gap:10px}
+.fvbtns button{font:700 15px "Archivo",sans-serif;min-height:46px;padding:0 18px;border-radius:12px;cursor:pointer}
+.fvcancel{background:#fff;border:1.5px solid #9fb0c2;color:var(--ink)}.fvsave{background:var(--abyss);border:0;color:var(--cream)}.fvsave:disabled{opacity:.6}
+@media(max-width:640px){.side{grid-template-columns:auto minmax(0,1fr);gap:4px 20px;width:100%}.big.pr b{white-space:normal;font-size:28px;line-height:1.05}.go{justify-content:stretch}.go>*{flex:1 1 100%;justify-content:center}.fvn .why{flex-basis:100%}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -497,6 +529,7 @@ const tagName={surf:'Surf',yoga:'Yoga',pool:'Pool',well:'Wellness',sauna:'Sauna'
 const stars=r=>r==null?'':'★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r));
 const av=c=>({y:['y','✓'],q:['q','check'],n:['n','✕']})[c];
 
+const hid=h=>(h.n+'-'+h.loc).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,110);
 const card=(h)=>{const top=h.rank===1;
  const rn=h.c!=null?`${h.c}${h.c>=100?'+':''} reviews`:(h.r!=null?'rating':'no rating found');
  const m=av(h.m),j=av(h.j);const lab={y:'✓',q:'?',n:'✕'};
@@ -509,8 +542,8 @@ const card=(h)=>{const top=h.rank===1;
   <dt>Open</dt><dd><span class="av ${m[0]}">${lab[m[0]]} May</span><span class="av ${j[0]}">${lab[j[0]]} June 7+</span></dd></dl></div>
  <div class="side"><div class="big"><span>${esc(rn)}</span><b>${h.r!=null?h.r.toFixed(1):'–'}</b>${h.r!=null?`<div class="st">${stars(h.r)}</div>`:''}</div>
   <div class="big pr"><span>Private room/mo</span><b>${esc(h.pr)}</b></div>
-  <div class="go"><a href="${esc(h.url)}" target="_blank" rel="noopener">Photos &amp; listing ↗</a></div></div>
- ${h.ct?`<div class="warn">⚠ ${esc(h.ct)}</div>`:''}</article>`};
+  <div class="go"><button class="fvb" type="button" data-fid="${hid(h)}" aria-pressed="false">♡ Favorite</button><a href="${esc(h.url)}" target="_blank" rel="noopener">Photos &amp; listing ↗</a></div></div>
+ ${h.ct?`<div class="warn">⚠ ${esc(h.ct)}</div>`:''}<div class="fvz" data-fz="${hid(h)}" hidden></div></article>`};
 
 const tid=t=>'t-'+t.t.replace(/[^a-z]/gi,'').toLowerCase();
 const townHTML=(t)=>`<section class="town" id="${tid(t)}">
@@ -528,7 +561,7 @@ const plan=`<div class="plan">
  <h2>The five houses I'd book first</h2><p class="lede">These weigh review volume and the private-room setup more heavily than the in-town score, so they don't always carry the #1 badge. All run as colivings in May.</p>
  <div class="grid3">
   <div class="pk"><span class="no"><i>01</i>Ericeira, Portugal</span><b>Coliving Ericeira by Barefoot Portugal</b><p>4.9 across 119 reviews, en-suite rooms, pool and yoga room in the surf valley. About €950–1,500.</p><a href="#portugal">See Ericeira ↓</a></div>
-  <div class="pk"><span class="no"><i>02</i>Taghazout, Morocco</span><b>SunDesk</b><p>4.9 across 171 reviews and the best value on the list at €765–885 a month, on Lisbon time.</p><a href="#morocco-egypt">See Taghazout ↓</a></div>
+  <div class="pk"><span class="no"><i>02</i>Taghazout, Morocco</span><b>SunDesk</b><p>4.9 across 171 reviews and the best value on the list at €765–885 a month, on Lisbon time.</p><a href="#morocco">See Taghazout ↓</a></div>
   <div class="pk"><span class="no"><i>03</i>Baleal, Portugal</span><b>Onda Co-Living</b><p>A perfect 5.0 across 30 reviews, 100 m from the beach, from about $1,017.</p><a href="#portugal">See Peniche ↓</a></div>
   <div class="pk"><span class="no"><i>04</i>Corralejo, Fuerteventura</span><b>Coco Surfhouse</b><p>9.7/10 across 263 reviews; adults-only, pool, yoga and surf lessons. Warmest of the five.</p><a href="#canaries">See Corralejo ↓</a></div>
   <div class="pk"><span class="no"><i>05</i>Tenerife</span><b>Cactus Coliving</b><p>4.9 across 120 reviews; daily yoga and family dinners. €1,100 private, €1,400 en-suite.</p><a href="#canaries">See Tenerife ↓</a></div>
@@ -574,9 +607,44 @@ const CC=[["Las Palmas","€1,050–1,500","3–11pm"],["Lagos","€560–670 ro
 const costs=`<section class="band sec"><div class="wrap"><h2>City apartment costs (from the first version)</h2><p class="mut">For a private room or studio for a month without the social-house setup.</p>
 <table class="stack"><thead><tr><th>City</th><th>Housing / month</th><th>Your 9–5 CT, local</th></tr></thead><tbody>${CC.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td></tr>`).join('')}</tbody></table></div></section>`;
 
+/* ---------- shared favorites (Netlify function /api/favs) ---------- */
+const API='/api/favs';let FAVS=[],favOK=null;
+const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const mine=()=>ls.get('stc-mine')||{};
+const ago=ts=>{const m=Math.round((Date.now()-ts)/6e4);return m<1?'just now':m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'};
+const byH=()=>{const o={};FAVS.forEach(f=>(o[f.hid]=o[f.hid]||[]).push(f));return o};
+const noteHTML=f=>{const my=mine()[f.id];return `<li><span class="who">♥ ${esc(f.who)}</span>${f.note?`<span class="why">${esc(f.note)}</span>`:''}<span class="when">${ago(f.ts)}</span>${my?`<button class="fvdel" type="button" data-del="${f.id}" aria-label="Remove my favorite">Remove</button>`:''}</li>`};
+function fillFav(root){const g=byH();
+ root.querySelectorAll('[data-fz]').forEach(z=>{const L=g[z.dataset.fz]||[];z.hidden=!L.length;z.innerHTML=L.length?`<b class="fvh">Favorited by ${L.length}</b><ul class="fvn">${L.map(noteHTML).join('')}</ul>`:''});
+ root.querySelectorAll('.fvb').forEach(b=>{const L=g[b.dataset.fid]||[];const me=L.some(f=>mine()[f.id]);b.setAttribute('aria-pressed',me);b.textContent=(me?'♥ ':'♡ ')+(L.length?`Favorite · ${L.length}`:'Favorite')})}
+const HMAP={};R.forEach(g=>g.towns.forEach(t=>t.H.forEach(h=>HMAP[hid(h)]={h,t,g})));
+function drawFavTab(){const el=document.getElementById('fvlist');if(!el)return;
+ const tab=document.querySelector('.tabs a[data-t="favs"]');if(tab)tab.innerHTML=`♥ Favorites${FAVS.length?`<span>${new Set(FAVS.map(f=>f.hid)).size}</span>`:''}`;
+ if(favOK===false){el.innerHTML='<p class="fvempty">Favorites are shared on the live site, <a href="https://surf-to-city.netlify.app/#favs">surf-to-city.netlify.app</a>. They can’t load in this preview.</p>';return}
+ const g=byH();const keys=Object.keys(g).filter(k=>HMAP[k]).sort((a,b)=>g[b].length-g[a].length||Math.max(...g[b].map(f=>f.ts))-Math.max(...g[a].map(f=>f.ts)));
+ if(!keys.length){el.innerHTML='<p class="fvempty">No favorites yet. Open a region tab and tap ♡ Favorite on a house you like.</p>';return}
+ el.innerHTML=keys.map(k=>{const {h,t,g:rg}=HMAP[k];const L=g[k];return `<article class="fvc"><div class="fvtop"><div><span class="rkl">${esc(t.t)} · ${esc(rg.name)}</span><h3>${esc(h.n)}</h3><span class="loc">${esc(h.loc)} · ${h.r!=null?h.r.toFixed(1)+'★':'unrated'} · ${esc(h.pr)}</span></div><div class="fvact"><span class="fvcount">♥ ${L.length}</span><button class="fvb" type="button" data-fid="${k}" aria-pressed="false">♡ Favorite</button><a href="${esc(h.url)}" target="_blank" rel="noopener">Listing ↗</a></div></div><ul class="fvn">${L.map(noteHTML).join('')}</ul></article>`}).join('');fillFav(el)}
+function favsChanged(){document.querySelectorAll('.view').forEach(v=>{if(v.id!=='v-favs')fillFav(v)});drawFavTab()}
+async function loadFavs(){try{const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw 0;FAVS=await r.json();if(!Array.isArray(FAVS))throw 0;favOK=true}catch(e){FAVS=[];favOK=false}favsChanged()}
+const dlg=document.createElement('dialog');dlg.className='fvd';dlg.innerHTML=`<form class="fvf"><span class="fl">Add to favorites</span><h3 id="fvname"></h3><label>Your name<input name="who" maxlength="40" required autocomplete="given-name"></label><label>Why this one? <small>(optional)</small><textarea name="note" maxlength="600" rows="3" placeholder="Surf right out front, cheapest with a gym…"></textarea></label><p class="fverr" hidden></p><div class="fvbtns"><button type="button" class="fvcancel">Cancel</button><button type="submit" class="fvsave">Save favorite</button></div></form>`;
+document.body.append(dlg);let curH=null;
+dlg.querySelector('.fvcancel').onclick=()=>dlg.close();
+dlg.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,err=f.querySelector('.fverr'),btn=f.querySelector('.fvsave');
+ if(favOK===false){err.textContent='Favorites only save on the live site: surf-to-city.netlify.app';err.hidden=false;return}
+ const who=f.who.value.trim(),note=f.note.value.trim();if(!who){f.who.focus();return}
+ btn.disabled=true;btn.textContent='Saving…';ls.set('stc-who',who);
+ try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({hid:curH,house:HMAP[curH]?.h.n||'',who,note})});if(!r.ok)throw new Error(await r.text());
+  const rec=await r.json();const m=mine();m[rec.id]=rec.token;ls.set('stc-mine',m);delete rec.token;FAVS.push(rec);dlg.close();favsChanged()}
+ catch(x){err.textContent='Couldn’t save. Try again in a moment.';err.hidden=false}
+ btn.disabled=false;btn.textContent='Save favorite'});
+document.addEventListener('click',async e=>{const b=e.target.closest('.fvb');if(b){curH=b.dataset.fid;const f=dlg.querySelector('form');f.reset();f.who.value=ls.get('stc-who')||'';f.querySelector('.fverr').hidden=true;dlg.querySelector('#fvname').textContent=HMAP[curH]?.h.n||'';dlg.showModal();(f.who.value?f.note:f.who).focus();return}
+ const d=e.target.closest('[data-del]');if(d){const id=d.dataset.del,tok=mine()[id];d.disabled=true;
+  try{const r=await fetch(`${API}?id=${encodeURIComponent(id)}&token=${encodeURIComponent(tok)}`,{method:'DELETE'});if(!r.ok)throw 0;FAVS=FAVS.filter(f=>f.id!==id);const m=mine();delete m[id];ls.set('stc-mine',m);favsChanged()}catch(x){d.disabled=false}}});
+setInterval(()=>{if(favOK&&!document.hidden&&!dlg.open)loadFavs()},60000);
+
 /* ---------- render ---------- */
 const allTowns=R.flatMap(g=>g.towns.map(t=>({...t,rg:g.name})));
-const views=[{id:'plan',name:'Plan',n:''},{id:'all',name:'All houses',n:total},...R.map(g=>({id:g.id,name:g.name,n:g.towns.reduce((a,t)=>a+t.H.length,0)})),{id:'costs',name:'City costs',n:''}];
+const views=[{id:'plan',name:'Plan',n:''},{id:'all',name:'All houses',n:total},...R.map(g=>({id:g.id,name:g.name,n:g.towns.reduce((a,t)=>a+t.H.length,0)})),{id:'favs',name:'♥ Favorites',n:''},{id:'costs',name:'City costs',n:''}];
 document.getElementById('tabs').innerHTML=views.map(v=>`<a href="#${v.id}" data-t="${v.id}">${esc(v.name)}${v.n?`<span>${v.n}</span>`:''}</a>`).join('');
 const M=document.getElementById('main');
 const filt=`<div class="fbox" role="search" aria-label="Filter houses">
@@ -586,14 +654,14 @@ const filt=`<div class="fbox" role="search" aria-label="Filter houses">
 const regionBody=(id,towns,grouped)=>`<div id="v-${id}" class="view" hidden><div class="band" style="padding-top:20px"><div class="wrap">
  <div class="rhead"><b>Jump to</b><div class="jump">${towns.map(t=>`<a href="#${id}" data-jump="${tid(t)}-${id}">${esc(t.t)}</a>`).join('')}</div></div>${filt}
  <div class="tw"></div></div></div></div>`;
-M.innerHTML=`<div id="v-plan" class="view">${plan}</div>`+regionBody('all',allTowns,true)+R.map(g=>regionBody(g.id,g.towns)).join('')+`<div id="v-costs" class="view" hidden>${costs}</div>`;
+M.innerHTML=`<div id="v-plan" class="view">${plan}</div>`+regionBody('all',allTowns,true)+R.map(g=>regionBody(g.id,g.towns)).join('')+`<div id="v-favs" class="view" hidden><section class="band"><div class="wrap"><h2>Favorites</h2><p class="fvint">Tap <b>♡ Favorite</b> on any house and say why. Everyone with the link sees the same list, sorted by most-loved.</p><div id="fvlist"></div></div></section></div>`+`<div id="v-costs" class="view" hidden>${costs}</div>`;
 const pass=(t,h,st)=>{if(st.k==='surf'&&!(t.k==='surf'||t.k==='both'))return false;if(st.k==='city'&&!(t.k==='city'||t.k==='both'))return false;if(st.k==='nature'&&t.k!=='nature')return false;
  for(const a of st.a){if(a==='gym'&&!h.g)return false;if(a==='social'&&!h.s)return false;if(a==='pool'&&!h.t.includes('pool'))return false;if(a==='yoga'&&!(h.t.includes('yoga')||h.t.includes('well')||h.t.includes('sauna')))return false;if(a==='cheap'&&!(h.p!=null&&h.p<1000))return false;if(a==='may'&&h.m!=='y')return false}return true};
 const paint=(V,towns,id,st)=>{let n=0,tc=0;const html=towns.map(t=>{const L=t.H.filter(h=>pass(t,h,st));if(!L.length)return'';n+=L.length;tc++;
   const head=id==='all'?`<span class="rgl">${esc(t.rg)}</span>`:'';return head+townHTML({...t,H:L}).replace(`id="${tid(t)}"`,`id="${tid(t)}-${id}"`)}).join('');
  V.querySelector('.tw').innerHTML=html||'<p class="mut" style="margin-top:24px">No houses match these filters.</p>';
  V.querySelector('.cnt').innerHTML=`${n} houses<small>in ${tc} towns</small>`;
- V.querySelectorAll('.jump a').forEach(a=>{a.hidden=!V.querySelector('#'+CSS.escape(a.dataset.jump))})};
+ V.querySelectorAll('.jump a').forEach(a=>{a.hidden=!V.querySelector('#'+CSS.escape(a.dataset.jump))});fillFav(V)};
 [['all',allTowns],...R.map(g=>[g.id,g.towns])].forEach(([id,towns])=>{const V=document.getElementById('v-'+id);const st={k:'all',a:new Set()};
  V.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{V.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));st.k=b.dataset.k;paint(V,towns,id,st)}));
  V.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);on?st.a.add(b.dataset.a):st.a.delete(b.dataset.a);paint(V,towns,id,st)}));
@@ -611,7 +679,7 @@ const ids=views.map(v=>v.id);
 const route=()=>{const h=location.hash.slice(1);const v=ids.includes(h)?h:'plan';
  ids.forEach(x=>{document.getElementById('v-'+x).hidden=x!==v});
  document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.t===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});};
-addEventListener('hashchange',()=>{route();scrollTo({top:0})});route();
+addEventListener('hashchange',()=>{route();scrollTo({top:0})});route();loadFavs();
 }
 </script>
 </body>
