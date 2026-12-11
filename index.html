@@ -192,6 +192,73 @@ footer{background:var(--abyss)}footer small{color:#9fb3c9}
 .fvbtns button{font:700 15px "Archivo",sans-serif;min-height:46px;padding:0 18px;border-radius:12px;cursor:pointer}
 .fvcancel{background:#fff;border:1.5px solid #9fb0c2;color:var(--ink)}.fvsave{background:var(--abyss);border:0;color:var(--cream)}.fvsave:disabled{opacity:.6}
 @media(max-width:640px){.side{grid-template-columns:auto minmax(0,1fr);gap:4px 20px;width:100%}.big.pr b{white-space:normal;font-size:28px;line-height:1.05}.go{justify-content:stretch}.go>*{flex:1 1 100%;justify-content:center}.fvn .why{flex-basis:100%}}
+/* ===== v10: cream page, white outlined cards, chip tabs ===== */
+:root{--blue:#2a4f8c;--lav:#b8b6f2;--minty:#dff2e8;--paper:#f6f1e3;--rule:#2a4f8c}
+body{background:var(--paper);color:var(--blue)}
+main h2,.view h2{color:var(--blue)}
+a{color:var(--blue)}
+.mut{color:#4d6488}
+/* tabs as chips */
+.tabbar{background:#0a1c36;border-bottom:0}
+.tabs{gap:8px;padding:12px max(5vw,16px)}
+.tabs a{border:1.5px solid rgba(246,241,227,.35);border-radius:999px;padding:0 16px;min-height:40px;color:var(--cream);background:transparent;border-bottom-width:1.5px}
+.tabs a:hover{border-color:var(--cream);color:var(--cream)}
+.tabs a span{color:#9fb3c9}
+.tabs a[aria-current=page]{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.tabs a[aria-current=page] span{color:var(--ink)}
+.tabs a:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+/* filter panel + jump */
+.fbox{box-shadow:none;border:1.5px solid var(--blue);margin-top:4px}
+.jl{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.jl span{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.jsel{font:600 15px "Archivo",sans-serif;min-height:44px;padding:0 40px 0 16px;border:1.5px solid var(--blue);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232a4f8c' stroke-width='2'/%3E%3C/svg%3E") right 16px center/12px no-repeat;color:var(--ink);appearance:none;cursor:pointer;max-width:100%}
+.jsel:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+/* town header (mockup layout) */
+.thead{margin:72px 0 22px;padding-top:0;border-top:0}
+.tt{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;padding-bottom:14px}
+.thead h2{font-size:clamp(48px,7vw,96px);line-height:.95;color:var(--paper);-webkit-text-stroke:7px var(--blue);paint-order:stroke fill;margin:0;letter-spacing:.01em}
+.cty{font:600 clamp(15px,1.6vw,20px)/1 "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.04em;background:var(--lav);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:8px 18px;margin-bottom:8px;white-space:nowrap}
+.trow{border-top:1.5px solid var(--rule);padding:14px 4px;margin:0}
+.trow:last-child{border-bottom:1.5px solid var(--rule)}
+.tsub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-size:clamp(17px,1.6vw,20px);color:var(--blue)}
+.tsub .kind{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#2f8f6f;align-self:center}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,auto));justify-content:space-between;gap:10px 28px;color:var(--blue);font-size:17px;list-style:none}
+.facts div{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.facts dt{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.facts dd{margin:0}
+.pl span{letter-spacing:1px;color:rgba(42,79,140,.3);font-weight:800}.pl span b{color:var(--blue)}
+.tnote p{margin:0;max-width:78ch;font-size:17px;color:var(--blue)}
+.tnote p.w{margin-top:8px;color:#9a5b12}
+/* cards: white, thin outline */
+.cd{border:1.5px solid var(--blue);box-shadow:none;border-radius:26px}
+.cd.top{box-shadow:none;border-width:3px;border-color:#2f8f6f}
+.cd h3{font-size:clamp(28px,2.8vw,40px);line-height:1}
+.cd .loc{font-size:18px;color:var(--ink)}
+.mid>p{margin-bottom:14px}
+.cl{gap:8px}
+.ch{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;padding:4px 14px;border-radius:999px;background:var(--lav);color:var(--ink);border:1.5px solid var(--ink)}
+.ch.soc{background:var(--minty);text-transform:none;letter-spacing:0;font-size:14px}
+.ch.soc b{text-transform:uppercase;letter-spacing:.02em;font-weight:700}
+.open{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin:14px 0 0;font-size:15px}
+.open>span:first-child{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.go a{border-radius:999px;background:#0b1450}
+.go a:hover{background:var(--blue)}
+.fvb{border-radius:999px;border-width:1.5px}
+/* plan + other views on cream */
+.sec .lede,.fvint{color:#3c5880}
+.alt{background:#ece3cc}
+.pk,.wn,.pair,.fvc{border:1.5px solid var(--blue)}
+.pk.dark,.wn.rec{border-color:var(--ink)}
+.ctl button{border-color:var(--blue);color:var(--blue)}
+.ctl button[aria-pressed=true]{background:var(--blue);color:var(--paper)}
+.row .t,.axis{color:#4d6488}
+.trk{background:rgba(42,79,140,.12)}.trk em{background:var(--paper)}
+.excl li{color:var(--blue)}
+.fvempty{background:#fff;border:1.5px solid var(--blue);color:var(--blue)}.fvempty a{color:var(--blue)}
+table{border:1.5px solid var(--blue)}
+.cnt{color:var(--ink)}
+@media(max-width:860px){.facts{grid-template-columns:1fr 1fr;justify-content:stretch}}
+@media(max-width:640px){.thead h2{-webkit-text-stroke-width:5px}.facts{grid-template-columns:1fr}.tabs{padding:10px 16px}.cd h3{font-size:28px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -533,24 +600,65 @@ const hid=h=>(h.n+'-'+h.loc).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+
 const card=(h)=>{const top=h.rank===1;
  const rn=h.c!=null?`${h.c}${h.c>=100?'+':''} reviews`:(h.r!=null?'rating':'no rating found');
  const m=av(h.m),j=av(h.j);const lab={y:'✓',q:'?',n:'✕'};
- const comm=(h.s?esc(h.s):'<span class="na">No program listed</span>')+(h.g?'<span class="gymok">· Gym on site</span>':'');
+ const chips=[...(h.g?['Gym']:[]),...h.t.map(t=>tagName[t])];
  return `<article class="cd${top?' top':''}">
  <div class="id"><span class="rkl">${top?'#1 in town':'#'+h.rank+' in town'}</span><h3>${esc(h.n)}</h3><span class="loc">${esc(h.loc)}</span></div>
  <div class="mid"><p>${esc(h.d)}</p>
-  <dl class="rows"><dt>Community</dt><dd>${comm}</dd>
-  ${h.t.length?`<dt>Activities</dt><dd><div class="cl">${h.t.map(t=>`<span class="ch">${tagName[t]}</span>`).join('')}</div></dd>`:''}
-  <dt>Open</dt><dd><span class="av ${m[0]}">${lab[m[0]]} May</span><span class="av ${j[0]}">${lab[j[0]]} June 7+</span></dd></dl></div>
+  <div class="cl">${h.s?`<span class="ch soc"><b>Social:</b> ${esc(h.s)}</span>`:''}${chips.map(c=>`<span class="ch">${esc(c)}</span>`).join('')}</div>
+  <p class="open"><span>Open</span><span class="av ${m[0]}">${lab[m[0]]} May</span><span class="av ${j[0]}">${lab[j[0]]} June 7+</span></p></div>
  <div class="side"><div class="big"><span>${esc(rn)}</span><b>${h.r!=null?h.r.toFixed(1):'–'}</b>${h.r!=null?`<div class="st">${stars(h.r)}</div>`:''}</div>
   <div class="big pr"><span>Private room/mo</span><b>${esc(h.pr)}</b></div>
   <div class="go"><button class="fvb" type="button" data-fid="${hid(h)}" aria-pressed="false">♡ Favorite</button><a href="${esc(h.url)}" target="_blank" rel="noopener">Photos &amp; listing ↗</a></div></div>
  ${h.ct?`<div class="warn">⚠ ${esc(h.ct)}</div>`:''}<div class="fvz" data-fz="${hid(h)}" hidden></div></article>`};
 
 const tid=t=>'t-'+t.t.replace(/[^a-z]/gi,'').toLowerCase();
-const townHTML=(t)=>`<section class="town" id="${tid(t)}">
- <div class="thead"><span class="kind">${{surf:'Surf town',city:'City',both:'Surf + city',nature:'Nature & islands'}[t.k]} · ${t.H.length} houses</span><h2>${esc(t.t)}</h2><span class="sub">${esc(t.sub)}</span>
- <ul class="facts"><li><span>Workday</span>${esc(t.tz.replace('Workday ',''))}</li><li><span>May</span>${esc(t.air)}</li><li><span>Sea</span>${esc(t.sea)}</li>${t.warn?`<li class="w">⚠ ${esc(t.warn)}</li>`:''}</ul>
- <p>${esc(t.note)}</p></div>
- <div class="cards">${t.H.map(card).join('')}</div></section>`;
+/* ---------- town facts: country, nearest big airport, local price level (1 budget – 4 expensive) ---------- */
+const TI={
+'Ericeira':['Portugal','Lisbon (LIS) · 45 min',3],
+'Peniche · Baleal · Ferrel':['Portugal','Lisbon (LIS) · 1 hr',2],
+'Cascais · Guincho':['Portugal','Lisbon (LIS) · 30 min',4],
+'Lagos':['Portugal','Faro (FAO) · 1 hr',3],
+'Sagres · Aljezur':['Portugal','Faro (FAO) · 1 hr 20',2],
+'Madeira':['Portugal','Funchal (FNC)',2],
+'Azores':['Portugal','Ponta Delgada (PDL)',2],
+'Lisbon':['Portugal','Lisbon (LIS) · 20 min',3],
+'Porto':['Portugal','Porto (OPO) · 25 min',2],
+'Corralejo · El Cotillo':['Spain · Canary Islands','Fuerteventura (FUE) · 40 min',2],
+'Las Palmas':['Spain · Canary Islands','Gran Canaria (LPA) · 25 min',2],
+'Tenerife':['Spain · Canary Islands','Tenerife South (TFS) · 20 min',2],
+'Lanzarote · La Gomera':['Spain · Canary Islands','Lanzarote (ACE) or Tenerife + ferry',2],
+'Jávea · Dénia':['Spain','Alicante (ALC) · 1 hr',3],
+'Tarifa · El Palmar':['Spain','Málaga (AGP) · 1 hr 45',3],
+'Biarritz · Hossegor':['France','Bilbao (BIO) · 2 hr',4],
+'Valencia':['Spain','Valencia (VLC) · 20 min',2],
+'Málaga':['Spain','Málaga (AGP) · 15 min',3],
+'Barcelona':['Spain','Barcelona (BCN) · 25 min',4],
+'Madrid':['Spain','Madrid (MAD) · 20 min',3],
+'San Sebastián · Zarautz':['Spain','Bilbao (BIO) · 1 hr',4],
+'South Sicily & Sardinia':['Italy','Catania (CTA) · Olbia (OLB)',3],
+'Athens · Crete · Paros · Rhodes':['Greece','Athens (ATH), then island hop',2],
+'Malta · Cyprus':['Malta · Cyprus','Malta (MLA) · Larnaca (LCA)',3],
+'Rome':['Italy','Rome (FCO) · 40 min',3],
+'Kotor Bay · Tivat':['Montenegro','Dubrovnik (DBV) · 1 hr 30',2],
+'Bansko':['Bulgaria','Sofia (SOF) · 2 hr 30',1],
+'Sofia · Black Sea':['Bulgaria','Sofia (SOF) · Varna (VAR)',1],
+'Tirana':['Albania','Tirana (TIA) · 25 min',1],
+'Split':['Croatia','Split (SPU) · 30 min',3],
+'Batumi':['Georgia','Batumi (BUS), via Istanbul',1],
+'Istanbul':['Turkey','Istanbul (IST) · 45 min',2],
+'Kaş':['Turkey','Dalaman (DLM) · 2 hr',2],
+'Dahab':['Egypt','Sharm el-Sheikh (SSH) · 1 hr',1],
+'Taghazout · Tamraght':['Morocco','Agadir (AGA) · 30 min',1],
+'Imsouane · Essaouira':['Morocco','Agadir (AGA) · 1 hr 15',1]};
+const PL=['','Budget','Moderate','Pricey','Expensive'];
+const tinfo=t=>TI[t.t]||['','',0];
+const KLAB={surf:'Surf town',city:'City',both:'Surf + city',nature:'Nature & islands'};
+const townHTML=(t)=>{const [cty,ap,pl]=tinfo(t);return `<section class="town" id="${tid(t)}">
+ <div class="thead"><div class="tt"><h2>${esc(t.t)}</h2>${cty?`<span class="cty">${esc(cty)}</span>`:''}</div>
+ <div class="trow tsub"><span>${esc(t.sub)}</span><span class="kind">${KLAB[t.k]} · ${t.H.length} house${t.H.length>1?'s':''}</span></div>
+ <dl class="trow facts"><div><dt>Workday</dt><dd>${esc(t.tz.replace('Workday ',''))}</dd></div><div><dt>May</dt><dd>${esc(t.air)}</dd></div><div><dt>Sea</dt><dd>${esc(t.sea)}</dd></div><div><dt>Fly into</dt><dd>${esc(ap)}</dd></div><div><dt>Prices</dt><dd class="pl"><span aria-hidden="true"><b>${'$'.repeat(pl)}</b>${'$'.repeat(4-pl)}</span> ${PL[pl]}</dd></div></dl>
+ <div class="trow tnote"><p>${esc(t.note)}</p>${t.warn?`<p class="w">⚠ ${esc(t.warn)}</p>`:''}</div></div>
+ <div class="cards">${t.H.map(card).join('')}</div></section>`};
 
 /* ---------- plan tab ---------- */
 const C=[["Lisbon / Ericeira",6],["Canaries",6],["Taghazout",6],["Valencia / BCN / Madrid",7],["Kotor / Tirana",7],["Rome / Malta",7],["Athens / Cyprus",8],["Bansko / Istanbul",8],["Dahab",8],["Batumi",9]];
@@ -652,20 +760,21 @@ const filt=`<div class="fbox" role="search" aria-label="Filter houses">
  <div><span class="fl">Must have</span><div class="checks" role="group" aria-label="Must have">${[['gym','Gym on site'],['social','Social program'],['yoga','Yoga / wellness'],['pool','Pool'],['cheap','Under €1,000'],['may','Open in May']].map(([f,l])=>`<button data-a="${f}" aria-pressed="false">${l}</button>`).join('')}</div></div>
  <div class="fres"><p class="cnt"></p><button class="fclear" type="button">Clear filters</button></div></div>`;
 const regionBody=(id,towns,grouped)=>`<div id="v-${id}" class="view" hidden><div class="band" style="padding-top:20px"><div class="wrap">
- <div class="rhead"><b>Jump to</b><div class="jump">${towns.map(t=>`<a href="#${id}" data-jump="${tid(t)}-${id}">${esc(t.t)}</a>`).join('')}</div></div>${filt}
+ ${filt}<label class="jl"><span>Jump to a town</span><select class="jsel" aria-label="Jump to a town"></select></label>
  <div class="tw"></div></div></div></div>`;
 M.innerHTML=`<div id="v-plan" class="view">${plan}</div>`+regionBody('all',allTowns,true)+R.map(g=>regionBody(g.id,g.towns)).join('')+`<div id="v-favs" class="view" hidden><section class="band"><div class="wrap"><h2>Favorites</h2><p class="fvint">Tap <b>♡ Favorite</b> on any house and say why. Everyone with the link sees the same list, sorted by most-loved.</p><div id="fvlist"></div></div></section></div>`+`<div id="v-costs" class="view" hidden>${costs}</div>`;
 const pass=(t,h,st)=>{if(st.k==='surf'&&!(t.k==='surf'||t.k==='both'))return false;if(st.k==='city'&&!(t.k==='city'||t.k==='both'))return false;if(st.k==='nature'&&t.k!=='nature')return false;
  for(const a of st.a){if(a==='gym'&&!h.g)return false;if(a==='social'&&!h.s)return false;if(a==='pool'&&!h.t.includes('pool'))return false;if(a==='yoga'&&!(h.t.includes('yoga')||h.t.includes('well')||h.t.includes('sauna')))return false;if(a==='cheap'&&!(h.p!=null&&h.p<1000))return false;if(a==='may'&&h.m!=='y')return false}return true};
 const paint=(V,towns,id,st)=>{let n=0,tc=0;const html=towns.map(t=>{const L=t.H.filter(h=>pass(t,h,st));if(!L.length)return'';n+=L.length;tc++;
-  const head=id==='all'?`<span class="rgl">${esc(t.rg)}</span>`:'';return head+townHTML({...t,H:L}).replace(`id="${tid(t)}"`,`id="${tid(t)}-${id}"`)}).join('');
+  return townHTML({...t,H:L}).replace(`id="${tid(t)}"`,`id="${tid(t)}-${id}"`)}).join('');
  V.querySelector('.tw').innerHTML=html||'<p class="mut" style="margin-top:24px">No houses match these filters.</p>';
  V.querySelector('.cnt').innerHTML=`${n} houses<small>in ${tc} towns</small>`;
- V.querySelectorAll('.jump a').forEach(a=>{a.hidden=!V.querySelector('#'+CSS.escape(a.dataset.jump))});fillFav(V)};
+ const sel=V.querySelector('.jsel');sel.innerHTML=`<option value="">Choose a town (${tc})…</option>`+towns.filter(t=>V.querySelector('#'+CSS.escape(tid(t)+'-'+id))).map(t=>`<option value="${tid(t)}-${id}">${esc(t.t)}${tinfo(t)[0]?' — '+esc(tinfo(t)[0]):''}</option>`).join('');fillFav(V)};
 [['all',allTowns],...R.map(g=>[g.id,g.towns])].forEach(([id,towns])=>{const V=document.getElementById('v-'+id);const st={k:'all',a:new Set()};
  V.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{V.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));st.k=b.dataset.k;paint(V,towns,id,st)}));
  V.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);on?st.a.add(b.dataset.a):st.a.delete(b.dataset.a);paint(V,towns,id,st)}));
  V.querySelector('.fclear').addEventListener('click',()=>{st.k='all';st.a.clear();V.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==='all'));V.querySelectorAll('[data-a]').forEach(x=>x.setAttribute('aria-pressed','false'));paint(V,towns,id,st)});
+ V.querySelector('.jsel').addEventListener('change',e=>{const el=document.getElementById(e.target.value);if(el)el.scrollIntoView({behavior:'smooth'});e.target.value=''});
  paint(V,towns,id,st)});
 const rows=document.getElementById('rows');
 const drawRows=st=>{rows.innerHTML=C.map(([n,o])=>{const a=st+o;let bars='';for(let h=a;h<a+8;h++){const l=h%24,late=l>=22||l<6;bars+=`<i${late?' class="late"':''} style="left:${l/24*100}%;width:calc(${100/24}% + 1px)"></i>`}
