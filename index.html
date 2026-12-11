@@ -373,6 +373,29 @@ table{border:1.5px solid var(--blue)}
 /* chips: never shrink, never wider than the row; only a chip longer than the row wraps inside */
 .rows .ch{white-space:normal;flex:0 0 auto;max-width:100%}
 @media(max-width:1060px){.side .big.pr b{white-space:normal;overflow-wrap:anywhere;font-size:clamp(30px,5vw,48px)}}
+/* v20: mobile section dropdown, no jump-to on phones, bigger town names, like button */
+.tabsel-w{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fvhint{font-size:13px;color:var(--mute);text-align:center}
+.fvb,.fvb:hover{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+.fvb:hover{background:#f1f4f8}
+.fvb[aria-pressed=true]{background:#2f8f6f;border-color:#2f8f6f;color:#fff}
+.fvh{color:#2f8f6f}.fvn .who{color:#2f8f6f}.fvn li{background:#eef7f1}
+.fvn .mine{display:inline-flex;gap:4px;margin-left:auto}
+.cd .side .go{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;align-items:end}
+.cd .side .go .fvhint{grid-column:1;justify-self:center}
+.cd .side .go .fvb{grid-column:1;grid-row:2}.cd .side .go a{grid-column:2;grid-row:2}
+@media(max-width:640px){
+ .tabs{display:none}
+ .tabsel-w{display:block;padding:10px 16px}
+ .tabsel{width:100%;font:700 16px "Archivo",sans-serif;min-height:48px;padding:0 44px 0 18px;border-radius:999px;border:0;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230b1f3a' stroke-width='2.2'/%3E%3C/svg%3E") right 18px center/13px no-repeat;color:var(--ink);appearance:none}
+ .tabsel:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+ .jl{display:none}
+ .thead h2{font-size:69px}
+ .thead h2::before{-webkit-text-stroke-width:18px}
+ .cd .side .go{grid-template-columns:1fr}
+ .cd .side .go .fvhint,.cd .side .go .fvb,.cd .side .go a{grid-column:1;grid-row:auto}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -382,7 +405,7 @@ table{border:1.5px solid var(--blue)}
   <h1>Surf to City Coliving</h1>
   <div class="stripe" aria-hidden="true"><div class="sr s1"><i></i><i></i><i></i><i></i></div><div class="sr s2"><i></i><i></i><i></i><i></i></div><div class="sr s3"><i></i><i></i><i></i><i></i></div></div>
 </div></header>
-<div class="tabbar"><nav class="tabs" aria-label="Regions" id="tabs"></nav></div>
+<div class="tabbar"><nav class="tabs" aria-label="Regions" id="tabs"></nav><label class="tabsel-w"><span class="vh">Section</span><select id="tabsel" class="tabsel"></select></label></div>
 
 <main id="main"></main>
 
@@ -730,7 +753,7 @@ const card=(h,ctx)=>{const top=h.rank===1;
  <div class="id">${ctx?`<span class="where">${esc(ctx)}</span>`:''}<span class="rkl">${top?'#1 in town':'#'+h.rank+' in town'}</span><h3>${esc(h.n)}</h3><span class="loc">${esc(h.loc)}</span></div>
  <div class="side"><div class="big"><span>${esc(rn)}</span><b>${h.r!=null?h.r.toFixed(1):'–'}</b>${h.r!=null?`<div class="st">${stars(h.r)}</div>`:''}</div>
   <div class="big pr"><span>Private room/mo</span><b>${esc(h.pr.replace(/^from\s+/i,''))}</b></div>
-  <div class="go"><button class="fvb" type="button" data-fid="${hid(h)}" aria-pressed="false">♡ Favorite</button><a href="${esc(h.url)}" target="_blank" rel="noopener">Photos &amp; listing ↗</a></div></div>
+  <div class="go"><span class="fvhint">Tap to like &amp; leave a comment</span><button class="fvb" type="button" data-fid="${hid(h)}" aria-pressed="false">♡ Favorite</button><a href="${esc(h.url)}" target="_blank" rel="noopener">Photos &amp; listing ↗</a></div></div>
  <dl class="rows">${row('Social','so',R2.soc,'No social program listed')}${row('Activities','ac',R2.act,'None listed')}${row('House','ho',R2.house,'No amenities listed')}
   <dt>Open</dt><dd>${oc(m,'May')}${oc(j,'June 7+')}${R2.seas.map(x=>`<span class="ch op end">${esc(x)}</span>`).join('')}</dd>
   ${row('Reviews say','rv',R2.pos,'No review notes yet')}${row('Heads-up','hu',R2.note,'Nothing flagged')}</dl>
@@ -781,7 +804,7 @@ const KLAB={surf:'Surf town',city:'City',both:'Surf + city',nature:'Nature & isl
 const townHTML=(t)=>{const [cty,ap,pl]=tinfo(t);return `<section class="town" id="${tid(t)}">
  <div class="thead"><div class="tt"><h2 data-t="${esc(t.t)}"><span>${esc(t.t)}</span></h2>${cty?`<span class="cty">${esc(cty)}</span>`:''}</div>
  <p class="tsub">${esc(t.sub)}</p>
- <dl class="tinfo"><dt>About</dt><dd>${esc(t.note)}</dd><dt>Workday</dt><dd>${esc(t.tz.replace('Workday ',''))} <span class="tz">your 9–5 Central</span></dd><dt>Weather</dt><dd>${esc(t.air)} <span class="tz">in May</span></dd><dt>Sea</dt><dd>${esc(t.sea)}</dd><dt>Fly into</dt><dd>${esc(ap)}</dd><dt>Prices</dt><dd class="pl"><span aria-hidden="true"><b>${'$'.repeat(pl)}</b>${'$'.repeat(4-pl)}</span> ${PL[pl]}</dd>${t.warn?`<dt>Heads-up</dt><dd class="w">⚠ ${esc(t.warn)}</dd>`:''}</dl></div>
+ <dl class="tinfo"><dt>About</dt><dd>${esc(t.note)}</dd><dt>Workday</dt><dd>${esc(t.tz.replace('Workday ',''))} <span class="tz">your 9–5 Central</span></dd><dt>Weather</dt><dd>${esc(t.air)} <span class="tz">in May</span></dd><dt>Sea</dt><dd>${esc(t.sea)}</dd><dt>Fly into</dt><dd>${esc(ap)}</dd><dt>Local costs</dt><dd class="pl"><span aria-hidden="true"><b>${'$'.repeat(pl)}</b>${'$'.repeat(4-pl)}</span> ${PL[pl]} <span class="tz">rent, food &amp; going out (not flights)</span></dd>${t.warn?`<dt>Heads-up</dt><dd class="w">⚠ ${esc(t.warn)}</dd>`:''}</dl></div>
  <div class="cards">${t.H.map(h=>card(h)).join('')}</div></section>`};
 
 /* ---------- plan tab ---------- */
@@ -845,31 +868,34 @@ const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return
 const mine=()=>ls.get('stc-mine')||{};
 const ago=ts=>{const m=Math.round((Date.now()-ts)/6e4);return m<1?'just now':m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago'};
 const byH=()=>{const o={};FAVS.forEach(f=>(o[f.hid]=o[f.hid]||[]).push(f));return o};
-const noteHTML=f=>{const my=mine()[f.id];return `<li><span class="who">♥ ${esc(f.who)}</span>${f.note?`<span class="why">${esc(f.note)}</span>`:''}<span class="when">${ago(f.ts)}</span>${my?`<button class="fvdel" type="button" data-del="${f.id}" aria-label="Remove my favorite">Remove</button>`:''}</li>`};
+const noteHTML=f=>{const my=mine()[f.id];return `<li><span class="who">♥ ${esc(f.who)}</span>${f.note?`<span class="why">${esc(f.note)}</span>`:''}<span class="when">${ago(f.ts)}</span>${f.edited?'<span class="when">· edited</span>':''}${my?`<span class="mine"><button class="fvdel" type="button" data-edit="${f.id}">Edit</button><button class="fvdel" type="button" data-del="${f.id}" aria-label="Remove my favorite">Remove</button></span>`:''}</li>`};
 function fillFav(root){const g=byH();
- root.querySelectorAll('[data-fz]').forEach(z=>{const L=g[z.dataset.fz]||[];z.hidden=!L.length;z.innerHTML=L.length?`<b class="fvh">Favorited by ${L.length}</b><ul class="fvn">${L.map(noteHTML).join('')}</ul>`:''});
- root.querySelectorAll('.fvb').forEach(b=>{const L=g[b.dataset.fid]||[];const me=L.some(f=>mine()[f.id]);b.setAttribute('aria-pressed',me);b.textContent=(me?'♥ ':'♡ ')+(L.length?`Favorite · ${L.length}`:'Favorite')})}
+ root.querySelectorAll('[data-fz]').forEach(z=>{const L=g[z.dataset.fz]||[];z.hidden=!L.length;z.innerHTML=L.length?`<b class="fvh">Liked by ${L.length}</b><ul class="fvn">${L.map(noteHTML).join('')}</ul>`:''});
+ root.querySelectorAll('.fvb').forEach(b=>{const L=g[b.dataset.fid]||[];const me=L.some(f=>mine()[f.id]);b.setAttribute('aria-pressed',me);b.textContent=(me?'♥ Liked':'♡ Like')+(L.length?` · ${L.length}`:'')})}
 const HMAP={};R.forEach(g=>g.towns.forEach(t=>t.H.forEach(h=>HMAP[hid(h)]={h,t,g})));
 function drawFavTab(){const el=document.getElementById('fvlist');if(!el)return;
  const tab=document.querySelector('.tabs a[data-t="favs"]');if(tab)tab.innerHTML=`♥ Favorites${FAVS.length?`<span>${new Set(FAVS.map(f=>f.hid)).size}</span>`:''}`;
  if(favOK===false){el.innerHTML='<p class="fvempty">Favorites are shared on the live site, <a href="https://surf-to-city.netlify.app/#favs">surf-to-city.netlify.app</a>. They can’t load in this preview.</p>';return}
  const g=byH();const keys=Object.keys(g).filter(k=>HMAP[k]).sort((a,b)=>g[b].length-g[a].length||Math.max(...g[b].map(f=>f.ts))-Math.max(...g[a].map(f=>f.ts)));
- if(!keys.length){el.innerHTML='<p class="fvempty">No favorites yet. Open a region tab and tap ♡ Favorite on a house you like.</p>';return}
+ if(!keys.length){el.innerHTML='<p class="fvempty">No likes yet. Open a region tab and tap ♡ Like on a house you’re into.</p>';return}
  el.innerHTML=keys.map(k=>{const {h,t}=HMAP[k];const c=tinfo(t)[0];return card(h,`${t.t}${c?' · '+c:''}`)}).join('');fillFav(el)}
 function favsChanged(){document.querySelectorAll('.view').forEach(v=>{if(v.id!=='v-favs')fillFav(v)});drawFavTab()}
 async function loadFavs(){try{const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw 0;FAVS=await r.json();if(!Array.isArray(FAVS))throw 0;favOK=true}catch(e){FAVS=[];favOK=false}favsChanged()}
-const dlg=document.createElement('dialog');dlg.className='fvd';dlg.innerHTML=`<form class="fvf"><span class="fl">Add to favorites</span><h3 id="fvname"></h3><label>Your name<input name="who" maxlength="40" required autocomplete="given-name"></label><label>Why this one? <small>(optional)</small><textarea name="note" maxlength="600" rows="3" placeholder="Surf right out front, cheapest with a gym…"></textarea></label><p class="fverr" hidden></p><div class="fvbtns"><button type="button" class="fvcancel">Cancel</button><button type="submit" class="fvsave">Save favorite</button></div></form>`;
-document.body.append(dlg);let curH=null;
+const dlg=document.createElement('dialog');dlg.className='fvd';dlg.innerHTML=`<form class="fvf"><span class="fl" id="fvmode">Like this house</span><h3 id="fvname"></h3><label>Your name<input name="who" maxlength="40" required autocomplete="given-name"></label><label>Why this one? <small>(optional)</small><textarea name="note" maxlength="600" rows="3" placeholder="Surf right out front, cheapest with a gym…"></textarea></label><p class="fverr" hidden></p><div class="fvbtns"><button type="button" class="fvcancel">Cancel</button><button type="submit" class="fvsave">Save</button></div></form>`;
+document.body.append(dlg);let curH=null,editId=null;
 dlg.querySelector('.fvcancel').onclick=()=>dlg.close();
 dlg.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,err=f.querySelector('.fverr'),btn=f.querySelector('.fvsave');
  if(favOK===false){err.textContent='Favorites only save on the live site: surf-to-city.netlify.app';err.hidden=false;return}
  const who=f.who.value.trim(),note=f.note.value.trim();if(!who){f.who.focus();return}
  btn.disabled=true;btn.textContent='Saving…';ls.set('stc-who',who);
- try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({hid:curH,house:HMAP[curH]?.h.n||'',who,note})});if(!r.ok)throw new Error(await r.text());
-  const rec=await r.json();const m=mine();m[rec.id]=rec.token;ls.set('stc-mine',m);delete rec.token;FAVS.push(rec);dlg.close();favsChanged()}
+ try{if(editId){const r=await fetch(`${API}?id=${encodeURIComponent(editId)}&token=${encodeURIComponent(mine()[editId])}`,{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({who,note})});if(!r.ok)throw new Error(await r.text());const rec=await r.json();FAVS=FAVS.map(x=>x.id===rec.id?rec:x)}
+  else{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({hid:curH,house:HMAP[curH]?.h.n||'',who,note})});if(!r.ok)throw new Error(await r.text());
+  const rec=await r.json();const m=mine();m[rec.id]=rec.token;ls.set('stc-mine',m);delete rec.token;FAVS.push(rec)}dlg.close();favsChanged()}
  catch(x){err.textContent='Couldn’t save. Try again in a moment.';err.hidden=false}
- btn.disabled=false;btn.textContent='Save favorite'});
-document.addEventListener('click',async e=>{const b=e.target.closest('.fvb');if(b){curH=b.dataset.fid;const f=dlg.querySelector('form');f.reset();f.who.value=ls.get('stc-who')||'';f.querySelector('.fverr').hidden=true;dlg.querySelector('#fvname').textContent=HMAP[curH]?.h.n||'';dlg.showModal();(f.who.value?f.note:f.who).focus();return}
+ btn.disabled=false;btn.textContent='Save'});
+const openDlg=(h,rec)=>{curH=h;editId=rec?rec.id:null;const f=dlg.querySelector('form');f.reset();f.who.value=rec?rec.who:(ls.get('stc-who')||'');f.note.value=rec?rec.note||'':'';f.querySelector('.fverr').hidden=true;dlg.querySelector('#fvmode').textContent=rec?'Edit your comment':'Like this house';dlg.querySelector('#fvname').textContent=HMAP[h]?.h.n||'';dlg.showModal();(rec||f.who.value?f.note:f.who).focus()};
+document.addEventListener('click',async e=>{const b=e.target.closest('.fvb');if(b){const own=FAVS.find(x=>x.hid===b.dataset.fid&&mine()[x.id]);openDlg(b.dataset.fid,own||null);return}
+ const ed=e.target.closest('[data-edit]');if(ed){const rec=FAVS.find(x=>x.id===ed.dataset.edit);if(rec)openDlg(rec.hid,rec);return}
  const d=e.target.closest('[data-del]');if(d){const id=d.dataset.del,tok=mine()[id];d.disabled=true;
   try{const r=await fetch(`${API}?id=${encodeURIComponent(id)}&token=${encodeURIComponent(tok)}`,{method:'DELETE'});if(!r.ok)throw 0;FAVS=FAVS.filter(f=>f.id!==id);const m=mine();delete m[id];ls.set('stc-mine',m);favsChanged()}catch(x){d.disabled=false}}});
 setInterval(()=>{if(favOK&&!document.hidden&&!dlg.open)loadFavs()},60000);
@@ -877,6 +903,7 @@ setInterval(()=>{if(favOK&&!document.hidden&&!dlg.open)loadFavs()},60000);
 /* ---------- render ---------- */
 const allTowns=R.flatMap(g=>g.towns.map(t=>({...t,rg:g.name})));
 const views=[{id:'plan',name:'Plan',n:''},{id:'favs',name:'♥ Favorites',n:''},{id:'all',name:'All houses',n:total},...R.map(g=>({id:g.id,name:g.name,n:g.towns.reduce((a,t)=>a+t.H.length,0)})),{id:'costs',name:'City costs',n:''}];
+document.getElementById('tabsel').innerHTML=views.map(v=>`<option value="${v.id}">${esc(v.name)}${v.n?` (${v.n})`:''}</option>`).join('');document.getElementById('tabsel').addEventListener('change',e=>{location.hash=e.target.value});
 document.getElementById('tabs').innerHTML=views.map(v=>`<a href="#${v.id}" data-t="${v.id}">${esc(v.name)}${v.n?`<span>${v.n}</span>`:''}</a>`).join('');
 const M=document.getElementById('main');
 const filt=`<div class="fbox" role="search" aria-label="Filter houses"><button class="ftog" type="button" aria-expanded="false"><span>Filters</span><span class="ftc"></span></button>
@@ -913,7 +940,7 @@ const ids=views.map(v=>v.id);
 const route=()=>{const h=location.hash.slice(1);const v=ids.includes(h)?h:'plan';
  ids.forEach(x=>{document.getElementById('v-'+x).hidden=x!==v});
  document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.t===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- const T=document.getElementById('tabs'),A=T.querySelector('[aria-current]');if(A&&T.scrollWidth>T.clientWidth)T.scrollTo({left:A.offsetLeft-T.clientWidth/2+A.offsetWidth/2,behavior:'smooth'});};
+ document.getElementById('tabsel').value=v;const T=document.getElementById('tabs'),A=T.querySelector('[aria-current]');if(A&&T.scrollWidth>T.clientWidth)T.scrollTo({left:A.offsetLeft-T.clientWidth/2+A.offsetWidth/2,behavior:'smooth'});};
 addEventListener('hashchange',()=>{route();scrollTo({top:0})});route();loadFavs();
 }
 </script>

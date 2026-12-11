@@ -3,6 +3,7 @@ import { getStore } from "@netlify/blobs";
 // Shared favorites for the Surf to City page.
 // GET    /api/favs                 -> all favorites (without delete tokens)
 // POST   /api/favs {hid,house,who,note} -> {id,token}
+// PUT    /api/favs?id=..&token=.. {who,note} -> edits an entry if the token matches
 // DELETE /api/favs?id=..&token=..  -> removes an entry if the token matches
 const clean = (s, n) => String(s ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
 
@@ -31,6 +32,19 @@ export default async (req) => {
     await store.setJSON(id, rec);
     const { token: _t, ...pub } = rec;
     return Response.json({ ...pub, token });
+  }
+
+  if (req.method === "PUT") {
+    const id = url.searchParams.get("id"), token = url.searchParams.get("token");
+    const rec = id && (await store.get(id, { type: "json" }));
+    if (!rec || rec.token !== token) return new Response("Not allowed", { status: 403 });
+    let b;
+    try { b = await req.json(); } catch { return new Response("Bad JSON", { status: 400 }); }
+    const who = clean(b.who, 40) || rec.who, note = clean(b.note, 600);
+    const upd = { ...rec, who, note, edited: Date.now() };
+    await store.setJSON(id, upd);
+    const { token: _t, ...pub } = upd;
+    return Response.json(pub);
   }
 
   if (req.method === "DELETE") {
