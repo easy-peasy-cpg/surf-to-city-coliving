@@ -211,7 +211,7 @@ a{color:var(--blue)}
 .fbox{box-shadow:none;border:1.5px solid var(--blue);margin-top:4px}
 .jl{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
 .jl span{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
-.jsel{font:600 15px "Archivo",sans-serif;min-height:44px;padding:0 40px 0 16px;border:1.5px solid var(--blue);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232a4f8c' stroke-width='2'/%3E%3C/svg%3E") right 16px center/12px no-repeat;color:var(--ink);appearance:none;cursor:pointer;max-width:100%}
+.jsel{font:600 16px "Archivo",sans-serif;min-height:44px;padding:0 40px 0 16px;border:1.5px solid var(--blue);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232a4f8c' stroke-width='2'/%3E%3C/svg%3E") right 16px center/12px no-repeat;color:var(--ink);appearance:none;cursor:pointer;max-width:100%}
 .jsel:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 /* town header (mockup layout) */
 .thead{margin:72px 0 22px;padding-top:0;border-top:0}
@@ -330,6 +330,38 @@ table{border:1.5px solid var(--blue)}
 .wrap{max-width:1680px}
 .tabs{max-width:calc(1680px + 2*max(4vw,16px));margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+/* v19: mobile pass */
+.ftog{display:none}
+@media(max-width:1060px){
+ .cd{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"id id" "rv pr" "rows rows" "go go" "fv fv"}
+ .cd .side{display:contents}
+ .cd .side>.big:first-child{grid-area:rv;align-items:flex-start;text-align:left}
+ .cd .side>.big.pr{grid-area:pr;align-items:flex-start;text-align:left}
+ .cd .side>.go{grid-area:go;justify-self:stretch;justify-content:flex-end;border-top:1.5px solid var(--line);padding-top:20px}
+}
+@media(max-width:640px){
+ .cd .side>.go{flex-direction:column;align-items:stretch}
+ .side .big.pr b{overflow-wrap:anywhere}
+ .ftog{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:48px;padding:0 4px;background:none;border:0;font:800 16px "Archivo",sans-serif;color:var(--ink);cursor:pointer}
+ .ftog::after{content:"";width:10px;height:10px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg) translateY(-3px);margin-left:10px;transition:transform .2s}
+ .ftog[aria-expanded=true]::after{transform:rotate(-135deg)}
+ .ftog .ftc{margin-left:auto;font-weight:600;font-size:14px;color:var(--mute)}
+ .fbox{padding:6px 16px;gap:12px}
+ .fbox>:not(.ftog){display:none}
+ .fbox.open>:not(.ftog){display:block}
+ .fbox.open{padding-bottom:16px}
+ .checks button{min-height:44px}
+ .fclear{min-height:44px;padding:0}
+ .fvdel{min-height:40px;padding:0 6px}
+ .pk a,.pair a,.plan a{display:inline-flex;align-items:center;min-height:44px}
+ .tabs{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);scroll-padding:0 16px}
+ .hero h1{font-size:clamp(48px,14vw,60px)}
+ .thead{margin-top:48px}
+ .jl{margin-top:10px}.jsel{width:100%}
+}
+/* chips: never shrink, never wider than the row; only a chip longer than the row wraps inside */
+.rows .ch{white-space:normal;flex:0 0 auto;max-width:100%}
+@media(max-width:1060px){.side .big.pr b{white-space:normal;overflow-wrap:anywhere;font-size:clamp(30px,5vw,48px)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -836,7 +868,7 @@ const allTowns=R.flatMap(g=>g.towns.map(t=>({...t,rg:g.name})));
 const views=[{id:'plan',name:'Plan',n:''},{id:'favs',name:'♥ Favorites',n:''},{id:'all',name:'All houses',n:total},...R.map(g=>({id:g.id,name:g.name,n:g.towns.reduce((a,t)=>a+t.H.length,0)})),{id:'costs',name:'City costs',n:''}];
 document.getElementById('tabs').innerHTML=views.map(v=>`<a href="#${v.id}" data-t="${v.id}">${esc(v.name)}${v.n?`<span>${v.n}</span>`:''}</a>`).join('');
 const M=document.getElementById('main');
-const filt=`<div class="fbox" role="search" aria-label="Filter houses">
+const filt=`<div class="fbox" role="search" aria-label="Filter houses"><button class="ftog" type="button" aria-expanded="false"><span>Filters</span><span class="ftc"></span></button>
  <div><span class="fl">Town type</span><div class="seg" role="group" aria-label="Town type">${[['all','All'],['surf','Surf towns'],['city','Cities'],['nature','Nature & islands']].map(([f,l],i)=>`<button data-k="${f}" aria-pressed="${i===0}">${l}</button>`).join('')}</div></div>
  <div><span class="fl">Must have</span><div class="checks" role="group" aria-label="Must have">${[['gym','Gym on site'],['social','Social program'],['yoga','Yoga / wellness'],['pool','Pool'],['cheap','Under €1,000'],['may','Open in May']].map(([f,l])=>`<button data-a="${f}" aria-pressed="false">${l}</button>`).join('')}</div></div>
  <div class="fres"><p class="cnt"></p><button class="fclear" type="button">Clear filters</button></div></div>`;
@@ -849,12 +881,13 @@ const pass=(t,h,st)=>{if(st.k==='surf'&&!(t.k==='surf'||t.k==='both'))return fal
 const paint=(V,towns,id,st)=>{let n=0,tc=0;const html=towns.map(t=>{const L=t.H.filter(h=>pass(t,h,st));if(!L.length)return'';n+=L.length;tc++;
   return townHTML({...t,H:L}).replace(`id="${tid(t)}"`,`id="${tid(t)}-${id}"`)}).join('');
  V.querySelector('.tw').innerHTML=html||'<p class="mut" style="margin-top:24px">No houses match these filters.</p>';
- V.querySelector('.cnt').innerHTML=`${n} houses<small>in ${tc} towns</small>`;
+ V.querySelector('.cnt').innerHTML=`${n} houses<small>in ${tc} towns</small>`;const act=(st.k!=='all'?1:0)+st.a.size;V.querySelector('.ftc').textContent=`${n} houses${act?` · ${act} filter${act>1?'s':''} on`:''}`;
  const sel=V.querySelector('.jsel');sel.innerHTML=`<option value="">Choose a town (${tc})…</option>`+towns.filter(t=>V.querySelector('#'+CSS.escape(tid(t)+'-'+id))).map(t=>`<option value="${tid(t)}-${id}">${esc(t.t)}${tinfo(t)[0]?' — '+esc(tinfo(t)[0]):''}</option>`).join('');fillFav(V)};
 [['all',allTowns],...R.map(g=>[g.id,g.towns])].forEach(([id,towns])=>{const V=document.getElementById('v-'+id);const st={k:'all',a:new Set()};
  V.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{V.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));st.k=b.dataset.k;paint(V,towns,id,st)}));
  V.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);on?st.a.add(b.dataset.a):st.a.delete(b.dataset.a);paint(V,towns,id,st)}));
  V.querySelector('.fclear').addEventListener('click',()=>{st.k='all';st.a.clear();V.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==='all'));V.querySelectorAll('[data-a]').forEach(x=>x.setAttribute('aria-pressed','false'));paint(V,towns,id,st)});
+ V.querySelector('.ftog').addEventListener('click',e=>{const b=e.currentTarget,o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);V.querySelector('.fbox').classList.toggle('open',o)});
  V.querySelector('.jsel').addEventListener('change',e=>{const el=document.getElementById(e.target.value);if(el)el.scrollIntoView({behavior:'smooth'});e.target.value=''});
  paint(V,towns,id,st)});
 const rows=document.getElementById('rows');
@@ -868,7 +901,8 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if
 const ids=views.map(v=>v.id);
 const route=()=>{const h=location.hash.slice(1);const v=ids.includes(h)?h:'plan';
  ids.forEach(x=>{document.getElementById('v-'+x).hidden=x!==v});
- document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.t===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});};
+ document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.t===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const T=document.getElementById('tabs'),A=T.querySelector('[aria-current]');if(A&&T.scrollWidth>T.clientWidth)T.scrollTo({left:A.offsetLeft-T.clientWidth/2+A.offsetWidth/2,behavior:'smooth'});};
 addEventListener('hashchange',()=>{route();scrollTo({top:0})});route();loadFavs();
 }
 </script>
