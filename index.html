@@ -321,6 +321,11 @@ table{border:1.5px solid var(--blue)}
 /* v16: country chip always under the town name, header navy + cream */
 .tt{flex-direction:column;align-items:flex-start;gap:12px}
 .cty{background:#06142a;color:var(--paper);border-color:#06142a;margin-bottom:0}
+/* v17: sticker title: cream letters, thin ink outline, fat blue outer outline */
+.thead h2{position:relative;isolation:isolate;-webkit-text-stroke:0;color:var(--paper);letter-spacing:.035em;padding:8px 10px 10px;margin-left:-10px;font-size:clamp(46px,7vw,96px)}
+.thead h2 span{position:relative;z-index:1;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill}
+.thead h2::before{content:attr(data-t);position:absolute;inset:8px 10px 10px;z-index:0;color:#1e4f8f;-webkit-text-stroke:22px #1e4f8f;stroke-linejoin:round}
+@media(max-width:640px){.thead h2::before{-webkit-text-stroke-width:14px}.thead h2 span{-webkit-text-stroke-width:1px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -727,7 +732,7 @@ const PL=['','Budget','Moderate','Pricey','Expensive'];
 const tinfo=t=>TI[t.t]||['','',0];
 const KLAB={surf:'Surf town',city:'City',both:'Surf + city',nature:'Nature & islands'};
 const townHTML=(t)=>{const [cty,ap,pl]=tinfo(t);return `<section class="town" id="${tid(t)}">
- <div class="thead"><div class="tt"><h2>${esc(t.t)}</h2>${cty?`<span class="cty">${esc(cty)}</span>`:''}</div>
+ <div class="thead"><div class="tt"><h2 data-t="${esc(t.t)}"><span>${esc(t.t)}</span></h2>${cty?`<span class="cty">${esc(cty)}</span>`:''}</div>
  <p class="tsub">${esc(t.sub)}</p>
  <dl class="tinfo"><dt>About</dt><dd>${esc(t.note)}</dd><dt>Workday</dt><dd>${esc(t.tz.replace('Workday ',''))} <span class="tz">your 9–5 Central</span></dd><dt>Weather</dt><dd>${esc(t.air)} <span class="tz">in May</span></dd><dt>Sea</dt><dd>${esc(t.sea)}</dd><dt>Fly into</dt><dd>${esc(ap)}</dd><dt>Prices</dt><dd class="pl"><span aria-hidden="true"><b>${'$'.repeat(pl)}</b>${'$'.repeat(4-pl)}</span> ${PL[pl]}</dd>${t.warn?`<dt>Heads-up</dt><dd class="w">⚠ ${esc(t.warn)}</dd>`:''}</dl></div>
  <div class="cards">${t.H.map(h=>card(h)).join('')}</div></section>`};
