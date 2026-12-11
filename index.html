@@ -326,6 +326,10 @@ table{border:1.5px solid var(--blue)}
 .thead h2 span{position:relative;z-index:1;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill}
 .thead h2::before{content:attr(data-t);position:absolute;inset:8px 10px 10px;z-index:0;color:#06142a;-webkit-text-stroke:22px #06142a;stroke-linejoin:round}
 @media(max-width:640px){.thead h2::before{-webkit-text-stroke-width:14px}.thead h2 span{-webkit-text-stroke-width:1px}}
+/* v18: use wide screens */
+.wrap{max-width:1680px}
+.tabs{max-width:calc(1680px + 2*max(4vw,16px));margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
