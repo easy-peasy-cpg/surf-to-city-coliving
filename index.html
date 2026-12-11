@@ -294,6 +294,18 @@ table{border:1.5px solid var(--blue)}
 .side .big b,.side .big.pr b{font:800 clamp(40px,4.4vw,62px)/1 "Archivo",sans-serif;font-stretch:118%;white-space:nowrap;color:var(--ink)}
 @media(max-width:1060px){.side .big{align-items:flex-start}}
 @media(max-width:640px){.side{gap:4px 24px}.side .big span{font-size:14px;height:18px}.side .big b,.side .big.pr b{font-size:30px;white-space:normal}}
+/* v13: uniform rows, full-width chip rows, buttons under the numbers */
+.cd{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"id side" "rows rows" "fv fv"}
+.cd .side{grid-template-columns:auto auto;row-gap:18px}
+.cd .side .go{grid-column:1/-1;flex-direction:row;justify-content:flex-end;align-items:center;justify-self:end;width:auto}
+.cd .side .go .fvb,.cd .side .go a{min-width:0;padding:0 24px}
+.rows{grid-template-columns:150px minmax(0,1fr);border-top:1.5px solid var(--line);padding-top:20px}
+.rows .ch{white-space:nowrap}
+.ch.rv{background:#fff;border-color:var(--blue);color:var(--blue)}
+.ch.hu{background:#f9e2c0;border-color:#7a4a12;color:#5c3608}
+.ch.none{background:#fff;border:1.5px dashed #b6c0cc;color:#8796a8}
+@media(max-width:1060px){.cd{grid-template-areas:"id" "side" "rows" "fv"}.cd .side .go{justify-self:stretch;justify-content:flex-start}}
+@media(max-width:640px){.rows .ch{white-space:normal}.cd .side .go{flex-direction:column;align-items:stretch}.rows{grid-template-columns:1fr}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -637,21 +649,24 @@ const houseRows=h=>{
  const tagAct=h.t.filter(t=>['surf','yoga','well','kite','dive'].includes(t)).map(t=>tagName[t]);
  const act=[...new Set([...tagAct,...KW(h.d+' '+(h.s||''),ACT)])].filter(a=>!soc.some(x=>x.toLowerCase()===a.toLowerCase()));
  const house=[...new Set([...(h.g?['Gym']:[]),...h.t.filter(t=>t==='pool'||t==='sauna').map(t=>tagName[t]),...KW(h.d,HOUSE)])];
- const seas=h.ct&&SEAS.test(h.ct)?h.ct.replace(/\.$/,''):'';const note=h.ct&&!seas?h.ct:'';
- return {soc,act,house,seas,note}};
+ const parts=(h.ct||'').split(/;\s*|\.\s+/).map(x=>cap(x.trim().replace(/\.$/,''))).filter(Boolean);
+ const seas=parts.filter(x=>SEAS.test(x));const note=parts.filter(x=>!SEAS.test(x));
+ const neg=(h.rv||'').match(/(some (recent )?reviews? say[^;.]*|a couple note[^;.]*|one review[^;.]*)/i);if(neg)note.push(cap(neg[0].replace(/^a couple note /i,'Reviewers note ')));
+ const pos=(h.rv||'').split(/;\s*/).map(x=>cap(x.trim().replace(/\.$/,''))).filter(x=>x&&!/some (recent )?reviews? say|a couple note|one review/i.test(x));
+ return {soc,act,house,seas,note,pos}};
 const card=(h,ctx)=>{const top=h.rank===1;
  const rn=h.c!=null?`${h.c}${h.c>=100?'+':''} reviews`:(h.r!=null?'rating':'no rating found');
  const R2=houseRows(h);const m=h.m||'q',j=h.j||'q';
  const oc=(k,l)=>`<span class="ch op ${k}">${k==='n'?'✕ ':k==='q'?'? ':''}${l}</span>`;
- const row=(lab,cls,items,empty)=>`<dt>${lab}</dt><dd>${items.length?items.map(x=>`<span class="ch ${cls}">${esc(x)}</span>`).join(''):`<span class="na">${empty}</span>`}</dd>`;
+ const row=(lab,cls,items,empty)=>`<dt>${lab}</dt><dd>${items.length?items.map(x=>`<span class="ch ${cls}">${esc(x)}</span>`).join(''):`<span class="ch none">${empty}</span>`}</dd>`;
  return `<article class="cd${top?' top':''}" title="${esc(h.d)}">
  <div class="id">${ctx?`<span class="where">${esc(ctx)}</span>`:''}<span class="rkl">${top?'#1 in town':'#'+h.rank+' in town'}</span><h3>${esc(h.n)}</h3><span class="loc">${esc(h.loc)}</span></div>
  <div class="side"><div class="big"><span>${esc(rn)}</span><b>${h.r!=null?h.r.toFixed(1):'–'}</b>${h.r!=null?`<div class="st">${stars(h.r)}</div>`:''}</div>
-  <div class="big pr"><span>Private room/mo</span><b>${esc(h.pr.replace(/^from\s+/i,''))}</b></div></div>
- <dl class="rows">${row('Social','so',R2.soc,'No program listed')}${row('Activities','ac',R2.act,'None listed')}${R2.house.length?row('House','ho',R2.house,''):''}
-  <dt>Open</dt><dd>${oc(m,'May')}${oc(j,'June 7+')}${R2.seas?`<span class="ch op end">${esc(R2.seas)}</span>`:''}</dd>
-  ${R2.note?`<dt>Heads-up</dt><dd class="hu">${esc(R2.note)}</dd>`:''}</dl>
- <div class="go"><button class="fvb" type="button" data-fid="${hid(h)}" aria-pressed="false">♡ Favorite</button><a href="${esc(h.url)}" target="_blank" rel="noopener">Photos &amp; listing ↗</a></div>
+  <div class="big pr"><span>Private room/mo</span><b>${esc(h.pr.replace(/^from\s+/i,''))}</b></div>
+  <div class="go"><button class="fvb" type="button" data-fid="${hid(h)}" aria-pressed="false">♡ Favorite</button><a href="${esc(h.url)}" target="_blank" rel="noopener">Photos &amp; listing ↗</a></div></div>
+ <dl class="rows">${row('Social','so',R2.soc,'No social program listed')}${row('Activities','ac',R2.act,'None listed')}${row('House','ho',R2.house,'No amenities listed')}
+  <dt>Open</dt><dd>${oc(m,'May')}${oc(j,'June 7+')}${R2.seas.map(x=>`<span class="ch op end">${esc(x)}</span>`).join('')}</dd>
+  ${row('Reviews say','rv',R2.pos,'No review notes yet')}${row('Heads-up','hu',R2.note,'Nothing flagged')}</dl>
  <div class="fvz" data-fz="${hid(h)}" hidden></div></article>`};
 
 const tid=t=>'t-'+t.t.replace(/[^a-z]/gi,'').toLowerCase();
