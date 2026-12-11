@@ -306,6 +306,10 @@ table{border:1.5px solid var(--blue)}
 .ch.none{background:#fff;border:1.5px dashed #b6c0cc;color:#8796a8}
 @media(max-width:1060px){.cd{grid-template-areas:"id" "side" "rows" "fv"}.cd .side .go{justify-self:stretch;justify-content:flex-start}}
 @media(max-width:640px){.rows .ch{white-space:normal}.cd .side .go{flex-direction:column;align-items:stretch}.rows{grid-template-columns:1fr}}
+/* v14: town header without rules */
+.trow,.trow:last-child{border:0;padding:6px 0}
+.tt{padding-bottom:8px}
+.facts{padding:10px 0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -713,7 +717,7 @@ const tinfo=t=>TI[t.t]||['','',0];
 const KLAB={surf:'Surf town',city:'City',both:'Surf + city',nature:'Nature & islands'};
 const townHTML=(t)=>{const [cty,ap,pl]=tinfo(t);return `<section class="town" id="${tid(t)}">
  <div class="thead"><div class="tt"><h2>${esc(t.t)}</h2>${cty?`<span class="cty">${esc(cty)}</span>`:''}</div>
- <div class="trow tsub"><span>${esc(t.sub)}</span><span class="kind">${KLAB[t.k]} · ${t.H.length} house${t.H.length>1?'s':''}</span></div>
+ <div class="trow tsub"><span>${esc(t.sub)}</span></div>
  <dl class="trow facts"><div><dt>Workday</dt><dd>${esc(t.tz.replace('Workday ',''))}</dd></div><div><dt>May</dt><dd>${esc(t.air)}</dd></div><div><dt>Sea</dt><dd>${esc(t.sea)}</dd></div><div><dt>Fly into</dt><dd>${esc(ap)}</dd></div><div><dt>Prices</dt><dd class="pl"><span aria-hidden="true"><b>${'$'.repeat(pl)}</b>${'$'.repeat(4-pl)}</span> ${PL[pl]}</dd></div></dl>
  <div class="trow tnote"><p>${esc(t.note)}</p>${t.warn?`<p class="w">⚠ ${esc(t.warn)}</p>`:''}</div></div>
  <div class="cards">${t.H.map(h=>card(h)).join('')}</div></section>`};
