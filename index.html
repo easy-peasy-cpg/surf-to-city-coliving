@@ -310,6 +310,14 @@ table{border:1.5px solid var(--blue)}
 .trow,.trow:last-child{border:0;padding:6px 0}
 .tt{padding-bottom:8px}
 .facts{padding:10px 0}
+/* v15: town facts as one labeled row each */
+.thead .tsub{margin:4px 0 18px;max-width:none;font-size:clamp(18px,1.7vw,21px);color:var(--blue)}
+.tinfo{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 22px;margin:0;max-width:900px;align-items:baseline}
+.tinfo dt{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.tinfo dd{margin:0;font-size:17px;color:var(--blue)}
+.tinfo .tz{font-size:14px;color:#6a7f9e;margin-left:6px}
+.tinfo dd.w{color:#9a5b12}
+@media(max-width:640px){.tinfo{grid-template-columns:110px minmax(0,1fr);gap:8px 14px}.tinfo dd{font-size:16px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -717,9 +725,8 @@ const tinfo=t=>TI[t.t]||['','',0];
 const KLAB={surf:'Surf town',city:'City',both:'Surf + city',nature:'Nature & islands'};
 const townHTML=(t)=>{const [cty,ap,pl]=tinfo(t);return `<section class="town" id="${tid(t)}">
  <div class="thead"><div class="tt"><h2>${esc(t.t)}</h2>${cty?`<span class="cty">${esc(cty)}</span>`:''}</div>
- <div class="trow tsub"><span>${esc(t.sub)}</span></div>
- <dl class="trow facts"><div><dt>Workday</dt><dd>${esc(t.tz.replace('Workday ',''))}</dd></div><div><dt>May</dt><dd>${esc(t.air)}</dd></div><div><dt>Sea</dt><dd>${esc(t.sea)}</dd></div><div><dt>Fly into</dt><dd>${esc(ap)}</dd></div><div><dt>Prices</dt><dd class="pl"><span aria-hidden="true"><b>${'$'.repeat(pl)}</b>${'$'.repeat(4-pl)}</span> ${PL[pl]}</dd></div></dl>
- <div class="trow tnote"><p>${esc(t.note)}</p>${t.warn?`<p class="w">⚠ ${esc(t.warn)}</p>`:''}</div></div>
+ <p class="tsub">${esc(t.sub)}</p>
+ <dl class="tinfo"><dt>About</dt><dd>${esc(t.note)}</dd><dt>Workday</dt><dd>${esc(t.tz.replace('Workday ',''))} <span class="tz">your 9–5 Central</span></dd><dt>Weather</dt><dd>${esc(t.air)} <span class="tz">in May</span></dd><dt>Sea</dt><dd>${esc(t.sea)}</dd><dt>Fly into</dt><dd>${esc(ap)}</dd><dt>Prices</dt><dd class="pl"><span aria-hidden="true"><b>${'$'.repeat(pl)}</b>${'$'.repeat(4-pl)}</span> ${PL[pl]}</dd>${t.warn?`<dt>Heads-up</dt><dd class="w">⚠ ${esc(t.warn)}</dd>`:''}</dl></div>
  <div class="cards">${t.H.map(h=>card(h)).join('')}</div></section>`};
 
 /* ---------- plan tab ---------- */
