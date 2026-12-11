@@ -287,6 +287,13 @@ table{border:1.5px solid var(--blue)}
 #fvlist .cd{scroll-margin-top:80px}
 @media(max-width:1060px){.cd{grid-template-columns:1fr;grid-template-areas:"id" "side" "rows" "go" "fv"}.side{justify-items:start;text-align:left;justify-self:start}.go{flex-direction:row;flex-wrap:wrap;justify-self:stretch;align-items:stretch}.go .fvb,.go a{flex:1 1 220px}}
 @media(max-width:640px){.cd{padding:22px;gap:20px}.side{gap:4px 28px}.big b{font-size:48px}.big.pr b{font-size:30px;white-space:normal}.rows{grid-template-columns:1fr;gap:4px}.rows dd{margin-bottom:10px}.rows dt{font-size:14px;font-weight:700}.rows .ch{font-size:15px}.go .fvb,.go a{min-width:0;flex-basis:100%}}
+/* v12: reviews + price read as one row: same label style, same number size, top-aligned */
+.side{align-items:start!important;gap:4px 52px}
+.side .big{display:flex;flex-direction:column;align-items:center}
+.side .big span{font:500 18px/1.2 "Archivo",sans-serif;color:var(--ink);height:22px;margin-bottom:6px}
+.side .big b,.side .big.pr b{font:800 clamp(40px,4.4vw,62px)/1 "Archivo",sans-serif;font-stretch:118%;white-space:nowrap;color:var(--ink)}
+@media(max-width:1060px){.side .big{align-items:flex-start}}
+@media(max-width:640px){.side{gap:4px 24px}.side .big span{font-size:14px;height:18px}.side .big b,.side .big.pr b{font-size:30px;white-space:normal}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
