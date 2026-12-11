@@ -302,12 +302,6 @@ table{border:1.5px solid var(--blue)}
 <header class="band hero"><div class="wrap">
   <h1>Surf to City Coliving</h1>
   <div class="stripe" aria-hidden="true"><div class="sr s1"><i></i><i></i><i></i><i></i></div><div class="sr s2"><i></i><i></i><i></i><i></i></div><div class="sr s3"><i></i><i></i><i></i><i></i></div></div>
-  <div class="pass">
-    <div><span>Stay window</span><b>May 1 – 28</b><span>fly to Amman May 28/29</span></div>
-    <div><span>Blocked</span><b>May 30 – Jun 6</b><span>wedding + Jordan</span></div>
-    <div><span>Private room</span><b>€750–1,500</b><span>most houses, bills in</span></div>
-    <div><span>Coverage</span><b id="cov">–</b><span id="cov2"></span></div>
-  </div>
 </div></header>
 <div class="tabbar"><nav class="tabs" aria-label="Regions" id="tabs"></nav></div>
 
@@ -832,7 +826,7 @@ drawRows(9);
 document.querySelectorAll('.ctl button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.ctl button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawRows(+b.dataset.s)}));
 
 document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();document.getElementById(a.dataset.jump)?.scrollIntoView({behavior:'smooth'})});
-document.getElementById('cov').textContent=`${total} houses`;document.getElementById('cov2').textContent=`${towns} towns · 15 countries`;
+
 const ids=views.map(v=>v.id);
 const route=()=>{const h=location.hash.slice(1);const v=ids.includes(h)?h:'plan';
  ids.forEach(x=>{document.getElementById('v-'+x).hidden=x!==v});
